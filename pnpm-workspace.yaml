@@ -51,5 +51,6 @@ strictPeerDependencies: false
 allowBuilds:
   '@evilmartians/lefthook': true
   '@parcel/watcher': true
+  '@scarf/scarf': false
   esbuild: true
   vue-demi: true
