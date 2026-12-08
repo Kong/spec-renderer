@@ -179,7 +179,7 @@ function handleSelectChange(selecteditem: SelectItem) {
     }
 
     .property-title-name {
-      color: var(--kui-spec-renderer-schema-property-name-color-text, var(--kui-spec-renderer-color-text-primary, var(--kui-color-text-primary, $kui-color-text-primary)));
+      color: var(--kui-spec-renderer-color-text-primary, var(--kui-color-text-primary, $kui-color-text-primary));
       font-size: var(--kui-font-size-30, $kui-font-size-30);
       font-weight: var(--kui-font-weight-semibold, $kui-font-weight-semibold);
       line-height: var(--kui-line-height-30, $kui-line-height-30);
@@ -200,7 +200,7 @@ function handleSelectChange(selecteditem: SelectItem) {
   }
 
   .property-type {
-    color: var(--kui-spec-renderer-schema-property-type-color-text, var(--kui-spec-renderer-color-text-neutral, var(--kui-color-text-neutral-strong, $kui-color-text-neutral-strong)));
+    color: var(--kui-spec-renderer-color-text-neutral, var(--kui-color-text-neutral-strong, $kui-color-text-neutral-strong));
     font-size: var(--kui-font-size-20, $kui-font-size-20);
     line-height: var(--kui-line-height-20, $kui-line-height-20);
 

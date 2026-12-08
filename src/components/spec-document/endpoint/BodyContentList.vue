@@ -70,7 +70,7 @@ function parseSchema(schema: SchemaObject) {
 
   // a body description reads like a property description, so it shares its color
   .body-content-list-description {
-    color: var(--kui-spec-renderer-schema-property-description-color-text, var(--kui-color-text-neutral-stronger, $kui-color-text-neutral-stronger));
+    color: var(--kui-spec-renderer-color-text, var(--kui-color-text-neutral-stronger, $kui-color-text-neutral-stronger));
     margin-bottom: var(--kui-space-40, $kui-space-40);
   }
 

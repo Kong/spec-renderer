@@ -56,7 +56,7 @@ Twelve tokens theme the whole renderer. Each one feeds every dedicated token for
 | `--kui-spec-renderer-color-background-neutral` | each part's own default | Tinted areas: the sidebar, panel headers, the Try It and overview insets, the operation bar, code blocks and the previous / next hover |
 | `--kui-spec-renderer-color-background-primary-hover` | each part's own default | Accent tint: the selected sidebar item, value chips, picker hover and open states, and menu item hover and selection |
 | `--kui-spec-renderer-color-border` | `--kui-color-border` | Every border and divider |
-| `--kui-spec-renderer-color-text` | `--kui-color-text` | Text: body text, headings in markdown content, section, panel and sidebar group titles, the operation path, and picker and menu text |
+| `--kui-spec-renderer-color-text` | `--kui-color-text` | Text: body text, property descriptions, headings in markdown content, section, panel and sidebar group titles, the operation path, and picker and menu text |
 | `--kui-spec-renderer-color-text-neutral` | each part's own default | Secondary text: sidebar items, property types, the operation URL, previous / next links, icons and blockquotes |
 | `--kui-spec-renderer-color-text-primary` | each part's own default | Accent text: the selected sidebar item, property names, value chips, links, and picker and menu hover and selection |
 | `--kui-spec-renderer-font-family-code` | `--kui-font-family-code` | Code text: property names and types, operation and server URLs, the Try It path, bordered pickers, code samples, code in markdown descriptions and error messages. Unlike the global `--kui-font-family-code`, it leaves the Kongponents components on the host page alone |
@@ -264,17 +264,15 @@ The defaults for the hover and open states come from the semantic primary colors
 
 The property rows of request and response bodies, parameters and schema pages.
 
+The text follows the base tokens: property names and value chip text read `--kui-spec-renderer-color-text-primary`, types and formats read `--kui-spec-renderer-color-text-neutral`, and descriptions read `--kui-spec-renderer-color-text`. Only the `required` and `read-only` labels have their own colors.
+
 | Token | Falls back to | Styles |
 |-------|---------------|--------|
 | `--kui-spec-renderer-schema-property-color-border` | `--kui-spec-renderer-color-border`, then `--kui-color-border` | Dividers between properties and the tree lines of nested properties |
-| `--kui-spec-renderer-schema-property-description-color-text` | `--kui-color-text-neutral-stronger` | Property descriptions and request body descriptions |
-| `--kui-spec-renderer-schema-property-name-color-text` | `--kui-spec-renderer-color-text-primary`, then `--kui-color-text-primary` | Property name |
 | `--kui-spec-renderer-schema-property-readonly-color-text` | `--kui-color-text-primary-weak` | The `read-only` label |
 | `--kui-spec-renderer-schema-property-required-color-text` | `--kui-color-text-danger` | The `required` label |
-| `--kui-spec-renderer-schema-property-type-color-text` | `--kui-spec-renderer-color-text-neutral`, then `--kui-color-text-neutral-strong` | Type, format and the other details next to the name |
 | `--kui-spec-renderer-schema-property-value-border-radius` | `--kui-border-radius-20` | Value chips: default, example, allowed values, pattern and range |
 | `--kui-spec-renderer-schema-property-value-color-background` | `--kui-spec-renderer-color-background-primary-hover`, then `--kui-color-background` | Value chips |
-| `--kui-spec-renderer-schema-property-value-color-text` | `--kui-spec-renderer-color-text-primary`, then `--kui-color-text-neutral` | Value chips |
 | `--kui-spec-renderer-schema-property-value-shadow-border` | `--kui-shadow-border` | Value chip border, as a box shadow like `0px 0px 0px 1px #e0e4ea inset` |
 
 ### Panels

@@ -79,7 +79,6 @@
     /* Dedicated tokens - fine-tuning on top of the base tokens */
     --kui-spec-renderer-page-title-font-weight: 700;
     --kui-spec-renderer-panel-color-background-inset: #010409;
-    --kui-spec-renderer-schema-property-description-color-text: #c9d1d9;
     --kui-spec-renderer-schema-property-readonly-color-text: #d2a8ff;
     --kui-spec-renderer-schema-property-required-color-text: #ff7b72;
     --kui-spec-renderer-schema-property-value-shadow-border: 0px 0px 0px 1px #30363d inset;
