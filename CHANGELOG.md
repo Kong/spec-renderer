@@ -1,3 +1,10 @@
+## [1.117.11](https://github.com/Kong/spec-renderer/compare/v1.117.10...v1.117.11) (2026-12-08)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @kong/icons to ^1.65.0 ([#1080](https://github.com/Kong/spec-renderer/issues/1080)) ([d90a5b3](https://github.com/Kong/spec-renderer/commit/d90a5b35ecaaad0c9b8739b28472b07dbd642287))
+
 ## [1.117.10](https://github.com/Kong/spec-renderer/compare/v1.117.9...v1.117.10) (2026-12-08)
 
 
