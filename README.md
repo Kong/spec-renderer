@@ -248,7 +248,8 @@ Most themes only need the twelve base tokens, which the whole renderer follows:
   --kui-spec-renderer-color-text-primary: #7c3aed;
   --kui-spec-renderer-color-background: #ffffff;
   --kui-spec-renderer-color-background-neutral: #f8f6ff;
-  --kui-spec-renderer-color-background-primary-hover: #ede9fe;
+  --kui-spec-renderer-color-background-hover: #ede9fe;
+  --kui-spec-renderer-color-background-selected: #ede9fe;
   --kui-spec-renderer-color-border: #e4ddff;
   --kui-spec-renderer-border-radius: 12px;
   --kui-spec-renderer-font-family-code: "SF Mono", Menlo, Consolas, monospace;
