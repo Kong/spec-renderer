@@ -20,6 +20,12 @@
     --kui-spec-renderer-font-family-code: Menlo, Consolas, monospace;
     --kui-spec-renderer-font-family-heading: Verdana, Geneva, "Segoe UI", sans-serif;
 
+    /* Control corners: selects, sidebar items, value chips and badges */
+    --kui-spec-renderer-select-border-radius: 4px;
+    --kui-spec-renderer-toc-item-border-radius: 4px;
+    --kui-spec-renderer-schema-property-value-border-radius: 4px;
+    --kui-badge-border-radius: 4px;
+
     /* Kongponents secondary button tokens, so the Try It button follows the theme instead of the HTTP method colors */
     --kui-button-color-background-secondary-active: #f2f2f2;
     --kui-button-color-background-secondary-hover: #f7f7f7;
@@ -71,7 +77,6 @@
     /* Dedicated tokens - fine-tuning on top of the base tokens: larger text, and black text on the yellow highlight */
     --kui-spec-renderer-pager-color-background-hover: #ffe600;
     --kui-spec-renderer-pager-color-text-hover: #000000;
-    --kui-spec-renderer-method-badge-font-weight: 800;
     --kui-spec-renderer-page-title-font-size: 36px;
     --kui-spec-renderer-page-title-font-weight: 800;
     --kui-spec-renderer-page-title-line-height: 44px;
@@ -97,6 +102,7 @@
     --kui-spec-renderer-toc-item-font-weight-selected: 700;
 
     /* Kongponents component tokens the spec renderer also reads */
+    --kui-badge-font-weight: 800;
     --kui-badge-color-background-neutral: #000000;
     --kui-badge-color-text-neutral: #ffffff;
     --kui-code-block-line-number-color-text: #404040;

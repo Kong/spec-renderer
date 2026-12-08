@@ -20,6 +20,12 @@
     --kui-spec-renderer-font-family-code: "SF Mono", Menlo, Consolas, monospace;
     --kui-spec-renderer-font-family-heading: Seravek, "Gill Sans Nova", Ubuntu, Calibri, sans-serif;
 
+    /* Control corners: selects, sidebar items, value chips and badges */
+    --kui-spec-renderer-select-border-radius: 10px;
+    --kui-spec-renderer-toc-item-border-radius: 10px;
+    --kui-spec-renderer-schema-property-value-border-radius: 10px;
+    --kui-badge-border-radius: 10px;
+
     /* Kongponents secondary button tokens, so the Try It button follows the theme instead of the HTTP method colors */
     --kui-button-color-background-secondary-active: #e8efe3;
     --kui-button-color-background-secondary-hover: #f4f7f2;

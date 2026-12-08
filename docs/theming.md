@@ -175,8 +175,8 @@ The title of the overview, operation and schema pages, and of `SchemaRenderer`.
 | Token | Falls back to | Styles |
 |-------|---------------|--------|
 | `--kui-spec-renderer-page-title-font-size` | `--kui-font-size-80` | Page title |
-| `--kui-spec-renderer-page-title-font-weight` | `--kui-font-weight-bold` | Page title |
-| `--kui-spec-renderer-page-title-line-height` | `--kui-line-height-70` | Page title |
+| `--kui-spec-renderer-page-title-font-weight` | `--kui-font-weight-semibold` | Page title |
+| `--kui-spec-renderer-page-title-line-height` | `--kui-line-height-80` | Page title |
 
 The title row reads `--kui-spec-renderer-font-family-heading` for its font. A global `h2` font rule on the host page still wins over it.
 
@@ -184,10 +184,7 @@ The title row reads `--kui-spec-renderer-font-family-heading` for its font. A gl
 
 Badge colors come from the semantic `--kui-method-color-background-{method}` and `--kui-method-color-text-{method}` tokens (`get`, `post`, `put`, `delete`, `patch`, `options`, `head`, `connect`, `trace`), which also color the Try It button.
 
-| Token | Falls back to | Styles |
-|-------|---------------|--------|
-| `--kui-spec-renderer-method-badge-border-radius` | `--kui-border-radius-round` | Method badge corners, in the sidebar, operation bar and Try It header |
-| `--kui-spec-renderer-method-badge-font-weight` | `--kui-font-weight-semibold` | Method badge text |
+Like the other badges, method badges read their corners and font weight from the [KBadge](#kongponents-tokens) tokens `--kui-badge-border-radius` and `--kui-badge-font-weight`. While those are unset, method badges stay fully rounded and semibold.
 
 ### Endpoint bar
 
@@ -326,7 +323,7 @@ Where one of these tokens plays the same role as a base token, it falls back to 
 
 | Kongponents component | Tokens | Spec renderer elements |
 |-----------------------|--------|------------------------|
-| KBadge | `--kui-badge-border-radius`, `-font-size`, `-font-weight`, `-line-height`, `-padding-small`, `-padding-x`, `-padding-y`, `-color-background-{neutral,info,success,warning}`, `-color-text-{neutral,info,success,warning}` | Label badges: data type, `DEPRECATED`, `WEBHOOK` and the OAuth status badge. The `primary` badge type reads the `info` tokens. Schema variant labels (`One Of`, `Any Of`, `All Of`) read the `neutral` colors and the border radius |
+| KBadge | `--kui-badge-border-radius`, `-font-size`, `-font-weight`, `-line-height`, `-padding-small`, `-padding-x`, `-padding-y`, `-color-background-{neutral,info,success,warning}`, `-color-text-{neutral,info,success,warning}` | Label badges: data type, `DEPRECATED`, `WEBHOOK` and the OAuth status badge. The `primary` badge type reads the `info` tokens. Schema variant labels (`One Of`, `Any Of`, `All Of`) read the `neutral` colors and the border radius. Method badges read the border radius and font weight |
 | KButton | `--kui-button-*` for the `primary`, `secondary` and `tertiary` appearances in the `medium` size | The Try It button and its dropdown, the Try It file pickers and "Clear credentials" button, the Authorize button, the custom server URL buttons, the Download dropdown and the "API documentation editor" button |
 | KCodeBlock | `--kui-code-block-color-background`, `--kui-code-block-line-number-color-text` | Highlighted request and response samples, the editable request body and code blocks in markdown descriptions |
 | KDropdown and KPop | `--kui-dropdown-border-radius`, `--kui-dropdown-color-border`, `--kui-dropdown-item-*`, `--kui-pop-color-background`, `--kui-pop-shadow` | Select and dropdown menus. KDropdown is built on KPop, so the menu background and shadow come from the popover tokens |

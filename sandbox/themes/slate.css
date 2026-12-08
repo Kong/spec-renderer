@@ -22,6 +22,12 @@
     --kui-spec-renderer-font-family-code: "SF Mono", Menlo, Consolas, monospace;
     --kui-spec-renderer-font-family-heading: system-ui, -apple-system, "Segoe UI", sans-serif;
 
+    /* Control corners: selects, sidebar items, value chips and badges */
+    --kui-spec-renderer-select-border-radius: 6px;
+    --kui-spec-renderer-toc-item-border-radius: 6px;
+    --kui-spec-renderer-schema-property-value-border-radius: 6px;
+    --kui-badge-border-radius: 6px;
+
     /* Kongponents secondary button tokens, so the Try It button follows the theme instead of the HTTP method colors */
     --kui-button-color-background-secondary-active: #21262d;
     --kui-button-color-background-secondary-hover: #161b22;

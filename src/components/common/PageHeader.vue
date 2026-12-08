@@ -75,8 +75,8 @@ defineProps({
 
     h2 {
       font-size: var(--kui-spec-renderer-page-title-font-size, var(--kui-font-size-80, $kui-font-size-80));
-      font-weight: var(--kui-spec-renderer-page-title-font-weight, var(--kui-font-weight-bold, $kui-font-weight-bold));
-      line-height: var(--kui-spec-renderer-page-title-line-height, var(--kui-line-height-70, $kui-line-height-70));
+      font-weight: var(--kui-spec-renderer-page-title-font-weight, var(--kui-font-weight-semibold, $kui-font-weight-semibold));
+      line-height: var(--kui-spec-renderer-page-title-line-height, var(--kui-line-height-80, $kui-line-height-80));
       overflow-wrap: anywhere;
     }
 
