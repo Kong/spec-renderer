@@ -11,8 +11,9 @@
     /* Base tokens - these alone theme the whole renderer */
     --kui-spec-renderer-border-radius: 16px;
     --kui-spec-renderer-color-background: #ffffff;
+    --kui-spec-renderer-color-background-hover: #e0f2fe;
     --kui-spec-renderer-color-background-neutral: #f0f9ff;
-    --kui-spec-renderer-color-background-primary-hover: #e0f2fe;
+    --kui-spec-renderer-color-background-selected: #e0f2fe;
     --kui-spec-renderer-color-border: #dbeafe;
     --kui-spec-renderer-color-text: #1e3a5f;
     --kui-spec-renderer-color-text-neutral: #475569;
@@ -74,22 +75,19 @@
     --kui-spec-renderer-subsection-padding-x: 16px;
     --kui-spec-renderer-subsection-padding-y: 10px;
 
-    /* Dedicated tokens - fine-tuning on top of the base tokens: larger type and an inverted selected item */
-    --kui-spec-renderer-page-title-font-size: 40px;
-    --kui-spec-renderer-page-title-font-weight: 800;
-    --kui-spec-renderer-page-title-line-height: 48px;
+    /* Dedicated tokens - fine-tuning on top of the base tokens: larger type */
+    --kui-spec-renderer-operation-title-font-size: 40px;
+    --kui-spec-renderer-operation-title-font-weight: 800;
+    --kui-spec-renderer-operation-title-line-height: 48px;
     --kui-spec-renderer-schema-property-readonly-color-text: #7c3aed;
     --kui-spec-renderer-schema-property-required-color-text: #e11d48;
     --kui-spec-renderer-schema-property-value-shadow-border: 0px 0px 0px 1px #bae6fd inset;
     --kui-spec-renderer-section-title-font-size: 20px;
     --kui-spec-renderer-section-title-font-weight: 700;
     --kui-spec-renderer-section-title-line-height: 28px;
-    --kui-spec-renderer-toc-group-title-color-text: #64748b;
-    --kui-spec-renderer-toc-group-title-font-size: 11px;
-    --kui-spec-renderer-toc-group-title-font-weight: 700;
-    --kui-spec-renderer-toc-item-color-background-hover: #e0f2fe;
-    --kui-spec-renderer-toc-item-color-background-selected: #0369a1;
-    --kui-spec-renderer-toc-item-color-text-selected: #ffffff;
+    --kui-spec-renderer-toc-group-color-text: #64748b;
+    --kui-spec-renderer-toc-group-font-size: 11px;
+    --kui-spec-renderer-toc-group-font-weight: 700;
     --kui-spec-renderer-toc-item-font-size: 15px;
     --kui-spec-renderer-toc-item-padding: 8px 14px;
 

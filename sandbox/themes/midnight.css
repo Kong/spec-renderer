@@ -11,8 +11,9 @@
     /* Base tokens - these alone theme the whole renderer */
     --kui-spec-renderer-border-radius: 8px;
     --kui-spec-renderer-color-background: #ffffff;
+    --kui-spec-renderer-color-background-hover: #ccfbf1;
     --kui-spec-renderer-color-background-neutral: #f8fafc;
-    --kui-spec-renderer-color-background-primary-hover: #ccfbf1;
+    --kui-spec-renderer-color-background-selected: #ccfbf1;
     --kui-spec-renderer-color-border: #d5dde8;
     --kui-spec-renderer-color-text: #0f172a;
     --kui-spec-renderer-color-text-neutral: #475569;
@@ -77,16 +78,12 @@
     /* Dark sidebar - the sidebar tokens override the light base colors there */
     --kui-spec-renderer-toc-color-background: #0f172a;
     --kui-spec-renderer-toc-color-border-divider: #1e293b;
-    --kui-spec-renderer-toc-group-title-color-text: #5eead4;
-    --kui-spec-renderer-toc-item-color-background-hover: #1e293b;
-    --kui-spec-renderer-toc-item-color-background-selected: #134e4a;
+    --kui-spec-renderer-toc-group-color-text: #5eead4;
     --kui-spec-renderer-toc-item-color-text: #cbd5e1;
-    --kui-spec-renderer-toc-item-color-text-hover: #ffffff;
-    --kui-spec-renderer-toc-item-color-text-selected: #ccfbf1;
     --kui-spec-renderer-toc-item-font-weight-selected: 600;
 
     /* Dedicated tokens - fine-tuning on top of the base tokens */
-    --kui-spec-renderer-page-title-font-weight: 800;
+    --kui-spec-renderer-operation-title-font-weight: 800;
     --kui-spec-renderer-schema-property-readonly-color-text: #4f46e5;
     --kui-spec-renderer-schema-property-required-color-text: #e11d48;
     --kui-spec-renderer-schema-property-value-shadow-border: 0px 0px 0px 1px #99f6e4 inset;

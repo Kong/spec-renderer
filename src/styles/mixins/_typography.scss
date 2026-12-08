@@ -2,7 +2,7 @@
 
 // title of a panel header (CollapsablePanel, TryItResponse)
 @mixin collapsible-section-title {
-  color: var(--kui-spec-renderer-panel-header-color-text, var(--kui-spec-renderer-color-text, var(--kui-color-text, $kui-color-text)));
+  color: var(--kui-spec-renderer-color-text, var(--kui-color-text, $kui-color-text));
   font-size: var(--kui-font-size-30, $kui-font-size-30);
   font-weight: var(--kui-font-weight-semibold, $kui-font-weight-semibold);
   line-height: var(--kui-line-height-40, $kui-line-height-40);

@@ -58,8 +58,8 @@ const toggleState = (e: Event) => {
 // A section is flat by default. A theme boxes it by setting a border width, and usually a header background, padding and gap.
 .endpoint-collapsible-section {
   background-color: var(--kui-spec-renderer-section-color-background, var(--kui-color-background-transparent, $kui-color-background-transparent));
-  border: var(--kui-spec-renderer-section-border-width, var(--kui-border-width-0, $kui-border-width-0)) solid var(--kui-spec-renderer-section-color-border, var(--kui-spec-renderer-color-border, var(--kui-color-border, $kui-color-border)));
-  border-radius: var(--kui-spec-renderer-section-border-radius, var(--kui-spec-renderer-border-radius, var(--kui-border-radius-0, $kui-border-radius-0)));
+  border: var(--kui-spec-renderer-section-border-width, var(--kui-border-width-0, $kui-border-width-0)) solid var(--kui-spec-renderer-color-border, var(--kui-color-border, $kui-color-border));
+  border-radius: var(--kui-spec-renderer-border-radius, var(--kui-border-radius-0, $kui-border-radius-0));
   font-size: var(--kui-font-size-30, $kui-font-size-30);
   line-height: var(--kui-line-height-30, $kui-line-height-30);
   // The gap between sections is a margin, not a flex gap: the sections sit at different depths in the tree
@@ -72,8 +72,8 @@ const toggleState = (e: Event) => {
   .endpoint-collapsible-section-header {
     align-items: center;
     background-color: var(--kui-spec-renderer-section-header-color-background, var(--kui-color-background-transparent, $kui-color-background-transparent));
-    border-top-left-radius: var(--kui-spec-renderer-section-border-radius, var(--kui-spec-renderer-border-radius, var(--kui-border-radius-0, $kui-border-radius-0)));
-    border-top-right-radius: var(--kui-spec-renderer-section-border-radius, var(--kui-spec-renderer-border-radius, var(--kui-border-radius-0, $kui-border-radius-0)));
+    border-top-left-radius: var(--kui-spec-renderer-border-radius, var(--kui-border-radius-0, $kui-border-radius-0));
+    border-top-right-radius: var(--kui-spec-renderer-border-radius, var(--kui-border-radius-0, $kui-border-radius-0));
     cursor: pointer;
     display: flex;
     // set on the header rather than the title, so that with no theme font the title still follows the host page's heading styles
@@ -97,14 +97,14 @@ const toggleState = (e: Event) => {
   }
 
   .endpoint-collapsible-section-content {
-    border-top: var(--kui-border-width-10, $kui-border-width-10) solid var(--kui-spec-renderer-section-color-border, var(--kui-spec-renderer-color-border, var(--kui-color-border, $kui-color-border)));
+    border-top: var(--kui-border-width-10, $kui-border-width-10) solid var(--kui-spec-renderer-color-border, var(--kui-color-border, $kui-color-border));
     padding: var(--kui-space-0, $kui-space-0) var(--kui-spec-renderer-section-padding-x, var(--kui-space-0, $kui-space-0));
   }
 
   // a collapsed section is only its header, so the header takes the bottom corners too
   &:not([open]) > .endpoint-collapsible-section-header {
-    border-bottom-left-radius: var(--kui-spec-renderer-section-border-radius, var(--kui-spec-renderer-border-radius, var(--kui-border-radius-0, $kui-border-radius-0)));
-    border-bottom-right-radius: var(--kui-spec-renderer-section-border-radius, var(--kui-spec-renderer-border-radius, var(--kui-border-radius-0, $kui-border-radius-0)));
+    border-bottom-left-radius: var(--kui-spec-renderer-border-radius, var(--kui-border-radius-0, $kui-border-radius-0));
+    border-bottom-right-radius: var(--kui-spec-renderer-border-radius, var(--kui-border-radius-0, $kui-border-radius-0));
   }
 
   &:not(.border-visible) {
@@ -121,20 +121,20 @@ const toggleState = (e: Event) => {
   // Its subsection tokens fall back to the section box tokens, so boxing the sections boxes the nested ones too.
   .endpoint-collapsible-section {
     background-color: var(--kui-spec-renderer-subsection-color-background, var(--kui-spec-renderer-section-color-background, var(--kui-color-background-transparent, $kui-color-background-transparent)));
-    border-radius: var(--kui-spec-renderer-section-border-radius, var(--kui-spec-renderer-border-radius, var(--kui-border-radius-0, $kui-border-radius-0)));
+    border-radius: var(--kui-spec-renderer-border-radius, var(--kui-border-radius-0, $kui-border-radius-0));
     border-width: var(--kui-spec-renderer-subsection-border-width, var(--kui-spec-renderer-section-border-width, var(--kui-border-width-0, $kui-border-width-0)));
     margin-bottom: var(--kui-space-0, $kui-space-0) !important;
 
     > .endpoint-collapsible-section-header {
       background-color: var(--kui-spec-renderer-subsection-header-color-background, var(--kui-spec-renderer-section-header-color-background, var(--kui-color-background-transparent, $kui-color-background-transparent)));
-      border-top-left-radius: var(--kui-spec-renderer-section-border-radius, var(--kui-spec-renderer-border-radius, var(--kui-border-radius-0, $kui-border-radius-0)));
-      border-top-right-radius: var(--kui-spec-renderer-section-border-radius, var(--kui-spec-renderer-border-radius, var(--kui-border-radius-0, $kui-border-radius-0)));
+      border-top-left-radius: var(--kui-spec-renderer-border-radius, var(--kui-border-radius-0, $kui-border-radius-0));
+      border-top-right-radius: var(--kui-spec-renderer-border-radius, var(--kui-border-radius-0, $kui-border-radius-0));
       padding: var(--kui-spec-renderer-subsection-padding-y, var(--kui-space-40, $kui-space-40)) var(--kui-spec-renderer-subsection-padding-x, var(--kui-spec-renderer-section-padding-x, var(--kui-space-0, $kui-space-0))) var(--kui-spec-renderer-subsection-padding-y, var(--kui-space-20, $kui-space-20));
     }
 
     &:not([open]) > .endpoint-collapsible-section-header {
-      border-bottom-left-radius: var(--kui-spec-renderer-section-border-radius, var(--kui-spec-renderer-border-radius, var(--kui-border-radius-0, $kui-border-radius-0)));
-      border-bottom-right-radius: var(--kui-spec-renderer-section-border-radius, var(--kui-spec-renderer-border-radius, var(--kui-border-radius-0, $kui-border-radius-0)));
+      border-bottom-left-radius: var(--kui-spec-renderer-border-radius, var(--kui-border-radius-0, $kui-border-radius-0));
+      border-bottom-right-radius: var(--kui-spec-renderer-border-radius, var(--kui-border-radius-0, $kui-border-radius-0));
     }
 
     > .endpoint-collapsible-section-content {

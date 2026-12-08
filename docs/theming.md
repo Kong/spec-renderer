@@ -43,27 +43,28 @@ There are four kinds of tokens:
 
 In [`@kong/design-tokens`](https://github.com/Kong/design-tokens) terms, the base and dedicated tokens are both **component tokens**: value-less override slots, listed in that package's `KUI_THEMEABLE_TOKENS`, that only take effect when a theme sets them. A spec-renderer token does not have to carry the same value as the semantic token it is named after — the renderer picks its own default for each role, and a theme overrides either tier.
 
-A dedicated token name reads as `--kui-spec-renderer-{part}-{property}-{variant}-{state}`, for example `--kui-spec-renderer-toc-item-color-background-selected`. The base tokens leave out the part: `--kui-spec-renderer-color-text-primary` is the renderer-wide accent text, next to `--kui-spec-renderer-toc-item-color-text-selected` for the selected sidebar item only.
+A dedicated token name reads as `--kui-spec-renderer-{part}-{property}-{variant}-{state}`, for example `--kui-spec-renderer-toc-item-color-text-selected`. The base tokens leave out the part: `--kui-spec-renderer-color-text-primary` is the renderer-wide accent text, next to that token for the selected sidebar item only.
 
 ## Base tokens
 
-Twelve tokens theme the whole renderer. Each one feeds every dedicated token for the same role, so for example `--kui-spec-renderer-color-border` colors every border and divider. While a base token is unset, each part keeps its own default. Keep `--kui-spec-renderer-color-text` a readable, near-neutral color: it colors body text, so a saturated value makes long descriptions hard to read.
+Thirteen tokens theme the whole renderer. Each one feeds every dedicated token for the same role, so for example `--kui-spec-renderer-color-border` colors every border and divider. While a base token is unset, each part keeps its own default. Keep `--kui-spec-renderer-color-text` a readable, near-neutral color: it colors body text, so a saturated value makes long descriptions hard to read.
 
 | Token | Falls back to | Styles |
 |-------|---------------|--------|
-| `--kui-spec-renderer-border-radius` | each part's own default | Corners of containers: panels, boxed sections, the operation bar, previous / next links and select menus |
+| `--kui-spec-renderer-border-radius` | each part's own default | Corners of containers: panels, boxed sections, the endpoint bar, previous / next links and select menus |
 | `--kui-spec-renderer-color-background` | each part's own default | Surfaces: panel bodies, previous / next links, select menus and the small-screen menu |
-| `--kui-spec-renderer-color-background-neutral` | each part's own default | Tinted areas: the sidebar, panel headers, the Try It and overview insets, the operation bar, code blocks and the previous / next hover |
-| `--kui-spec-renderer-color-background-primary-hover` | each part's own default | Accent tint: the selected sidebar item, value chips, picker hover and open states, and menu item hover and selection |
+| `--kui-spec-renderer-color-background-hover` | each part's own default | Accent tint for hover states: pickers and menu items |
+| `--kui-spec-renderer-color-background-neutral` | each part's own default | Tinted areas: the sidebar, panel headers, the Try It and overview insets, the endpoint bar, code blocks and the previous / next hover |
+| `--kui-spec-renderer-color-background-selected` | each part's own default | Accent tint for selected states: the selected sidebar item, open pickers, and pressed and selected menu items |
 | `--kui-spec-renderer-color-border` | `--kui-color-border` | Every border and divider |
-| `--kui-spec-renderer-color-text` | `--kui-color-text` | Text: body text, property descriptions, headings in markdown content, section, panel and sidebar group titles, the operation path, and picker and menu text |
-| `--kui-spec-renderer-color-text-neutral` | each part's own default | Secondary text: sidebar items, property types, the operation URL, previous / next links, icons and blockquotes |
+| `--kui-spec-renderer-color-text` | `--kui-color-text` | Text: body text, property descriptions, headings in markdown content, section, panel and sidebar group titles, the endpoint path, and picker and menu text |
+| `--kui-spec-renderer-color-text-neutral` | each part's own default | Secondary text: sidebar items, property types, the endpoint URL, previous / next links, icons and blockquotes |
 | `--kui-spec-renderer-color-text-primary` | each part's own default | Accent text: the selected sidebar item, property names, value chips, links, and picker and menu hover and selection |
-| `--kui-spec-renderer-font-family-code` | `--kui-font-family-code` | Code text: property names and types, operation and server URLs, the Try It path, bordered pickers, code samples, code in markdown descriptions and error messages. Unlike the global `--kui-font-family-code`, it leaves the Kongponents components on the host page alone |
+| `--kui-spec-renderer-font-family-code` | `--kui-font-family-code` | Code text: property names and types, endpoint and server URLs, the Try It path, bordered pickers, code samples, code in markdown descriptions and error messages. Unlike the global `--kui-font-family-code`, it leaves the Kongponents components on the host page alone |
 | `--kui-spec-renderer-font-family-heading` | inherited from the host page | Page and section titles. A global `h2`, `h3` or `h4` font rule on the host page still wins over it |
 | `--kui-spec-renderer-font-family-text` | inherited from the host page | Body text everywhere the renderer draws its own text. A global body font rule on the host page still wins over it |
 
-A complete light theme in twelve lines:
+A complete light theme in thirteen lines:
 
 ```css
 :root {
@@ -72,7 +73,8 @@ A complete light theme in twelve lines:
   --kui-spec-renderer-color-text-primary: #7c3aed;
   --kui-spec-renderer-color-background: #ffffff;
   --kui-spec-renderer-color-background-neutral: #f8f6ff;
-  --kui-spec-renderer-color-background-primary-hover: #ede9fe;
+  --kui-spec-renderer-color-background-hover: #ede9fe;
+  --kui-spec-renderer-color-background-selected: #ede9fe;
   --kui-spec-renderer-color-border: #e4ddff;
   --kui-spec-renderer-border-radius: 12px;
   --kui-spec-renderer-font-family-code: "SF Mono", Menlo, Consolas, monospace;
@@ -103,7 +105,7 @@ The box's border color and corners come from `--kui-spec-renderer-color-border` 
 
 ### Brand accent
 
-The base tokens carry the accent as *text* (`--kui-spec-renderer-color-text-primary`) and as a light *tint* (`--kui-spec-renderer-color-background-primary-hover`). Two elements instead show a **filled** accent: a solid background with light text on top. They follow the Kongponents tokens, so a theme that brands the accent sets these:
+The base tokens carry the accent as *text* (`--kui-spec-renderer-color-text-primary`) and as a light *tint* (`--kui-spec-renderer-color-background-hover` and `--kui-spec-renderer-color-background-selected`). Two elements instead show a **filled** accent: a solid background with light text on top. They follow the Kongponents tokens, so a theme that brands the accent sets these:
 
 ```css
 :root {
@@ -148,16 +150,16 @@ Each dedicated token changes one part of the renderer and wins over the base tok
 
 ### Sidebar (table of contents)
 
+An item has the `--kui-spec-renderer-color-background-hover` background on hover, and the item for the current page has the `--kui-spec-renderer-color-background-selected` background.
+
 | Token | Falls back to | Styles |
 |-------|---------------|--------|
 | `--kui-spec-renderer-toc-color-background` | `--kui-spec-renderer-color-background-neutral`, then `--kui-color-background` in `SpecRenderer`, transparent in a standalone `SpecRendererToc` | Background of the table of contents, its "Powered by" footer, and its list in the small-screen slideout |
 | `--kui-spec-renderer-toc-color-border-divider` | `--kui-spec-renderer-color-border`, then `--kui-color-border` | Dividers between top-level groups and above the "Powered by" footer |
-| `--kui-spec-renderer-toc-group-title-color-text` | `--kui-spec-renderer-color-text`, then `--kui-color-text` (`--kui-color-text-neutral-stronger` for labels) | Top-level group titles (`ENDPOINTS`, `SCHEMAS`) and label items |
-| `--kui-spec-renderer-toc-group-title-font-size` | `--kui-font-size-20` | Top-level group titles and label items |
-| `--kui-spec-renderer-toc-group-title-font-weight` | `--kui-font-weight-semibold` | Top-level group titles and label items |
+| `--kui-spec-renderer-toc-group-color-text` | `--kui-spec-renderer-color-text`, then `--kui-color-text` (`--kui-color-text-neutral-stronger` for labels) | Top-level group titles (`ENDPOINTS`, `SCHEMAS`) and label items |
+| `--kui-spec-renderer-toc-group-font-size` | `--kui-font-size-20` | Top-level group titles and label items |
+| `--kui-spec-renderer-toc-group-font-weight` | `--kui-font-weight-semibold` | Top-level group titles and label items |
 | `--kui-spec-renderer-toc-item-border-radius` | `--kui-border-radius-20` | Item corners, visible once an item has a hover or selected background |
-| `--kui-spec-renderer-toc-item-color-background-hover` | transparent | Item background on hover |
-| `--kui-spec-renderer-toc-item-color-background-selected` | `--kui-spec-renderer-color-background-primary-hover`, then transparent | Background of the item for the current page |
 | `--kui-spec-renderer-toc-item-color-text` | `--kui-spec-renderer-color-text-neutral`, then `--kui-color-text-neutral-strong` | Item text and the group chevrons |
 | `--kui-spec-renderer-toc-item-color-text-hover` | `--kui-spec-renderer-color-text`, then `--kui-color-text-neutral-stronger` | Item text on hover |
 | `--kui-spec-renderer-toc-item-color-text-selected` | `--kui-spec-renderer-color-text-primary`, then `--kui-color-text-primary` | Text of the item for the current page |
@@ -174,9 +176,9 @@ The title of the overview, operation and schema pages, and of `SchemaRenderer`.
 
 | Token | Falls back to | Styles |
 |-------|---------------|--------|
-| `--kui-spec-renderer-page-title-font-size` | `--kui-font-size-80` | Page title |
-| `--kui-spec-renderer-page-title-font-weight` | `--kui-font-weight-semibold` | Page title |
-| `--kui-spec-renderer-page-title-line-height` | `--kui-line-height-80` | Page title |
+| `--kui-spec-renderer-operation-title-font-size` | `--kui-font-size-80` | Page title |
+| `--kui-spec-renderer-operation-title-font-weight` | `--kui-font-weight-semibold` | Page title |
+| `--kui-spec-renderer-operation-title-line-height` | `--kui-line-height-80` | Page title |
 
 The title row reads `--kui-spec-renderer-font-family-heading` for its font. A global `h2` font rule on the host page still wins over it.
 
@@ -190,11 +192,12 @@ Like the other badges, method badges read their corners and font weight from the
 
 The method, server URL and path at the top of an operation. Its border and corners follow the [panel](#panels) tokens.
 
+The path follows `--kui-spec-renderer-color-text`.
+
 | Token | Falls back to | Styles |
 |-------|---------------|--------|
-| `--kui-spec-renderer-operation-color-background` | `--kui-spec-renderer-color-background-neutral`, then transparent | Endpoint bar background |
-| `--kui-spec-renderer-operation-color-text` | `--kui-spec-renderer-color-text-neutral`, then `--kui-color-text-neutral-strong` | Server URL, including the server picker |
-| `--kui-spec-renderer-operation-path-color-text` | `--kui-spec-renderer-color-text`, then `--kui-color-text` | Operation path |
+| `--kui-spec-renderer-endpoint-color-background` | `--kui-spec-renderer-color-background-neutral`, then transparent | Endpoint bar background |
+| `--kui-spec-renderer-endpoint-color-text` | `--kui-spec-renderer-color-text-neutral`, then `--kui-color-text-neutral-strong` | Server URL, including the server picker |
 
 ### Operation sections
 
@@ -204,12 +207,12 @@ Sections are flat by default: a title, a divider and the content. The [boxed sec
 
 A section nested in another one, the collapsible title of a body schema (for example `Report` inside a request body), has its own subsection tokens, listed below the main table. They fall back to the section tokens, so the nested sections follow the sections unless a subsection token is set. AsyncAPI nests sections the same way: the **Payload** section inside a **Message accepted** section is a nested section too.
 
+A boxed section takes its corners from `--kui-spec-renderer-border-radius`, and its border and the divider under its title from `--kui-spec-renderer-color-border`.
+
 | Token | Falls back to | Styles |
 |-------|---------------|--------|
-| `--kui-spec-renderer-section-border-radius` | `--kui-spec-renderer-border-radius`, then `--kui-border-radius-0` | Corners of a boxed section and of its header. Nested sections use it too, so their corners always match |
 | `--kui-spec-renderer-section-border-width` | `--kui-border-width-0` | Border around a section. Anything above 0 boxes the sections |
 | `--kui-spec-renderer-section-color-background` | transparent | Section background |
-| `--kui-spec-renderer-section-color-border` | `--kui-spec-renderer-color-border`, then `--kui-color-border` | Border of a boxed section and the divider under a section title |
 | `--kui-spec-renderer-section-gap` | `--kui-space-0` | Space below each section |
 | `--kui-spec-renderer-section-header-color-background` | transparent | Background of the title area |
 | `--kui-spec-renderer-section-padding-x` | `--kui-space-0` | Horizontal padding of the title area and the content |
@@ -241,21 +244,19 @@ Nested sections (body schema titles). To box only these, for example on flat sec
 | `--kui-spec-renderer-subsection-padding-x` | `--kui-spec-renderer-section-padding-x`, then `--kui-space-0` | Horizontal padding of the nested section's title bar and content |
 | `--kui-spec-renderer-subsection-padding-y` | `--kui-space-40` (top), `--kui-space-20` (bottom) | Vertical padding of the nested section's title bar |
 
-The nested section's border follows `--kui-spec-renderer-section-color-border`, and its title follows `--kui-spec-renderer-section-title-color-text` and `--kui-spec-renderer-font-family-heading`.
+The nested section's border follows `--kui-spec-renderer-color-border`, and its title follows `--kui-spec-renderer-section-title-color-text` and `--kui-spec-renderer-font-family-heading`.
 
 The response status and media type next to a section title are [selects](#selects).
 
 ### Selects
 
-The buttons that open a select menu. Most are compact bordered pickers: the response status and media type in section headers (and the plain label shown when there is only one option), the example pickers in sample panel headers, the schema variant pickers in property titles, the security scheme, request sample, response view and callback pickers, and the AsyncAPI protocol picker. The borderless ones are the request sample language picker and the server variable pickers. The menus they open follow the [KDropdown and KPop](#kongponents-tokens) tokens.
+The buttons that open a select menu. Most are compact bordered pickers: the response status and media type in section headers (and the plain label shown when there is only one option), the example pickers in sample panel headers, the schema variant pickers in property titles, the security scheme, request sample, response view and callback pickers, and the AsyncAPI protocol picker. The borderless ones are the request sample language picker and the server variable pickers. The menus they open follow the [KDropdown and KPop](#kongponents-tokens) tokens. A picker has the `--kui-spec-renderer-color-background-hover` background on hover, and `--kui-spec-renderer-color-background-selected` while its menu is open.
+
+Picker borders follow `--kui-spec-renderer-color-border`, and picker text follows `--kui-spec-renderer-color-text` (schema variant and server variable pickers keep their own neutral text color when it is unset).
 
 | Token | Falls back to | Styles |
 |-------|---------------|--------|
 | `--kui-spec-renderer-select-border-radius` | `--kui-border-radius-20` | Picker corners |
-| `--kui-spec-renderer-select-color-background-active` | `--kui-spec-renderer-color-background-primary-hover`, then `--kui-color-background-primary-weaker` | Picker background while its menu is open |
-| `--kui-spec-renderer-select-color-background-hover` | `--kui-spec-renderer-color-background-primary-hover`, then `--kui-color-background-primary-weakest` | Picker background on hover |
-| `--kui-spec-renderer-select-color-border` | `--kui-spec-renderer-color-border`, then `--kui-color-border` | Border of the bordered pickers |
-| `--kui-spec-renderer-select-color-text` | `--kui-spec-renderer-color-text`, then `--kui-color-text` (`--kui-color-text-neutral-strong` for schema variant pickers, `--kui-color-text-neutral` for server variable pickers) | Picker text. Schema variant pickers keep it while their menu is open |
 | `--kui-spec-renderer-select-color-text-hover` | `--kui-spec-renderer-color-text-primary`, then `--kui-color-text-primary-stronger` | Picker text on hover and while its menu is open |
 
 The defaults for the hover and open states come from the semantic primary colors, which some dark semantic themes map to light blues, so a dark theme should set all four color tokens, along with the [KDropdown and KPop](#kongponents-tokens) tokens for the menu.
@@ -272,21 +273,19 @@ The text follows the base tokens: property names and value chip text read `--kui
 | `--kui-spec-renderer-schema-property-readonly-color-text` | `--kui-color-text-primary-weak` | The `read-only` label |
 | `--kui-spec-renderer-schema-property-required-color-text` | `--kui-color-text-danger` | The `required` label |
 | `--kui-spec-renderer-schema-property-value-border-radius` | `--kui-border-radius-20` | Value chips: default, example, allowed values, pattern and range |
-| `--kui-spec-renderer-schema-property-value-color-background` | `--kui-spec-renderer-color-background-primary-hover`, then `--kui-color-background` | Value chips |
+| `--kui-spec-renderer-schema-property-value-color-background` | `--kui-color-background` | Value chips |
 | `--kui-spec-renderer-schema-property-value-shadow-border` | `--kui-shadow-border` | Value chip border, as a box shadow like `0px 0px 0px 1px #e0e4ea inset` |
 
 ### Panels
 
-The bordered cards of the renderer, shared so that they stay consistent: the Try It panel and its Authentication, Parameters, Body and Response panels, the request sample, response and schema examples, callback samples, the overview's API Base URL, Security and Additional Information panels, and the operation bar's border.
+The bordered cards of the renderer, shared so that they stay consistent: the Try It panel and its Authentication, Parameters, Body and Response panels, the request sample, response and schema examples, callback samples, the overview's API Base URL, Security and Additional Information panels, and the endpoint bar's border.
+
+Panels take their corners, border and surface from `--kui-spec-renderer-border-radius`, `--kui-spec-renderer-color-border` and `--kui-spec-renderer-color-background`, and their header titles from `--kui-spec-renderer-color-text`.
 
 | Token | Falls back to | Styles |
 |-------|---------------|--------|
-| `--kui-spec-renderer-panel-border-radius` | `--kui-spec-renderer-border-radius`, then `--kui-border-radius-30` | Panel corners |
-| `--kui-spec-renderer-panel-color-background` | `--kui-spec-renderer-color-background`, then `--kui-color-background` | Panel content surfaces: collapsible panel bodies, overview collapsible panels and server URL items |
 | `--kui-spec-renderer-panel-color-background-inset` | `--kui-spec-renderer-color-background-neutral`, then `--kui-color-background-neutral-weakest` | Recessed areas that hold other panels or items: the Try It body, the overview panel content, and the callback and AsyncAPI detail boxes |
-| `--kui-spec-renderer-panel-color-border` | `--kui-spec-renderer-color-border`, then `--kui-color-border` | Panel borders and the line under a panel header |
 | `--kui-spec-renderer-panel-header-color-background` | `--kui-spec-renderer-color-background-neutral`, then `--kui-color-background` | Panel headers |
-| `--kui-spec-renderer-panel-header-color-text` | `--kui-spec-renderer-color-text`, then `--kui-color-text` | Panel header titles and the Try It path |
 
 Panel headers also hold controls (selects, copy buttons, chevrons) that keep their own colors, so the header tokens suit tints of the surrounding theme rather than a strongly contrasting header.
 
@@ -294,14 +293,13 @@ Panel headers also hold controls (selects, copy buttons, chevrons) that keep the
 
 The links to the previous and next page at the bottom of a page.
 
+The links take their corners, border and background from `--kui-spec-renderer-border-radius`, `--kui-spec-renderer-color-border` and `--kui-spec-renderer-color-background`.
+
 | Token | Falls back to | Styles |
 |-------|---------------|--------|
-| `--kui-spec-renderer-pager-border-radius` | `--kui-spec-renderer-border-radius`, then `--kui-border-radius-30` | Link corners |
-| `--kui-spec-renderer-pager-color-background` | `--kui-spec-renderer-color-background`, then `--kui-color-background` | Link background |
-| `--kui-spec-renderer-pager-color-background-hover` | `--kui-spec-renderer-color-background-neutral`, then `--kui-color-background-neutral-weakest` | Link background on hover |
-| `--kui-spec-renderer-pager-color-border` | `--kui-spec-renderer-color-border`, then `--kui-color-border` | Link border |
-| `--kui-spec-renderer-pager-color-text` | `--kui-spec-renderer-color-text-neutral`, then `--kui-color-text-neutral-strong` | Link text |
-| `--kui-spec-renderer-pager-color-text-hover` | `--kui-spec-renderer-color-text-primary`, then `--kui-color-text-neutral-strongest` | Link text on hover, and the link arrow icons |
+| `--kui-spec-renderer-page-navigation-color-background-hover` | `--kui-spec-renderer-color-background-neutral`, then `--kui-color-background-neutral-weakest` | Link background on hover |
+| `--kui-spec-renderer-page-navigation-color-text` | `--kui-spec-renderer-color-text-neutral`, then `--kui-color-text-neutral-strong` | Link text |
+| `--kui-spec-renderer-page-navigation-color-text-hover` | `--kui-spec-renderer-color-text-primary`, then `--kui-color-text-neutral-strongest` | Link text on hover, and the link arrow icons |
 
 ### Markdown content
 
@@ -316,7 +314,7 @@ The prose areas: descriptions of operations, parameters and schemas, and the ove
 
 These spec renderer elements re-implement a Kongponents component and read its tokens. See the [`@kong/design-tokens` token list](https://github.com/Kong/design-tokens/blob/main/TOKENS.md) for what each token means.
 
-Where one of these tokens plays the same role as a base token, it falls back to that base token, so the base tokens theme these elements too: `--kui-link-color-text` and `--kui-dropdown-item-color-text-selected` fall back to `--kui-spec-renderer-color-text-primary`, `--kui-dropdown-item-color-text` to `--kui-spec-renderer-color-text`, the dropdown item hover, active and selected backgrounds to `--kui-spec-renderer-color-background-primary-hover`, `--kui-pop-color-background` and `--kui-slideout-color-background` to `--kui-spec-renderer-color-background`, `--kui-code-block-color-background` to `--kui-spec-renderer-color-background-neutral`, `--kui-dropdown-color-border` and `--kui-slideout-color-border` to `--kui-spec-renderer-color-border`, `--kui-dropdown-border-radius` to `--kui-spec-renderer-border-radius`. Setting the Kongponents token still wins.
+Where one of these tokens plays the same role as a base token, it falls back to that base token, so the base tokens theme these elements too: `--kui-link-color-text` and `--kui-dropdown-item-color-text-selected` fall back to `--kui-spec-renderer-color-text-primary`, `--kui-dropdown-item-color-text` to `--kui-spec-renderer-color-text`, the dropdown item hover background to `--kui-spec-renderer-color-background-hover`, the dropdown item active and selected backgrounds to `--kui-spec-renderer-color-background-selected`, `--kui-pop-color-background` and `--kui-slideout-color-background` to `--kui-spec-renderer-color-background`, `--kui-code-block-color-background` to `--kui-spec-renderer-color-background-neutral`, `--kui-dropdown-color-border` and `--kui-slideout-color-border` to `--kui-spec-renderer-color-border`, `--kui-dropdown-border-radius` to `--kui-spec-renderer-border-radius`. Setting the Kongponents token still wins.
 
 | Kongponents component | Tokens | Spec renderer elements |
 |-----------------------|--------|------------------------|

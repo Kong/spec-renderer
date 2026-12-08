@@ -13,8 +13,9 @@
     /* Base tokens - these alone theme the whole renderer */
     --kui-spec-renderer-border-radius: 6px;
     --kui-spec-renderer-color-background: #0d1117;
+    --kui-spec-renderer-color-background-hover: #1c2d4a;
     --kui-spec-renderer-color-background-neutral: #161b22;
-    --kui-spec-renderer-color-background-primary-hover: #1c2d4a;
+    --kui-spec-renderer-color-background-selected: #1c2d4a;
     --kui-spec-renderer-color-border: #30363d;
     --kui-spec-renderer-color-text: #e6edf3;
     --kui-spec-renderer-color-text-neutral: #8b949e;
@@ -77,16 +78,15 @@
     --kui-spec-renderer-subsection-padding-y: 8px;
 
     /* Dedicated tokens - fine-tuning on top of the base tokens */
-    --kui-spec-renderer-page-title-font-weight: 700;
+    --kui-spec-renderer-operation-title-font-weight: 700;
     --kui-spec-renderer-panel-color-background-inset: #010409;
     --kui-spec-renderer-schema-property-readonly-color-text: #d2a8ff;
     --kui-spec-renderer-schema-property-required-color-text: #ff7b72;
     --kui-spec-renderer-schema-property-value-shadow-border: 0px 0px 0px 1px #30363d inset;
     --kui-spec-renderer-toc-color-background: #0d1117;
-    --kui-spec-renderer-toc-group-title-color-text: #8b949e;
-    --kui-spec-renderer-toc-group-title-font-size: 11px;
-    --kui-spec-renderer-toc-group-title-font-weight: 700;
-    --kui-spec-renderer-toc-item-color-background-hover: #161b22;
+    --kui-spec-renderer-toc-group-color-text: #8b949e;
+    --kui-spec-renderer-toc-group-font-size: 11px;
+    --kui-spec-renderer-toc-group-font-weight: 700;
     --kui-spec-renderer-toc-item-color-text: #c9d1d9;
     --kui-spec-renderer-toc-item-font-weight-selected: 600;
 

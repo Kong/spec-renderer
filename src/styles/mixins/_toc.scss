@@ -20,7 +20,7 @@
 
   &:hover:not(.active) {
     // the hover and selected backgrounds are transparent unless a theme sets them
-    background-color: var(--kui-spec-renderer-toc-item-color-background-hover, var(--kui-color-background-transparent, $kui-color-background-transparent));
+    background-color: var(--kui-spec-renderer-color-background-hover, var(--kui-color-background-transparent, $kui-color-background-transparent));
     color: var(--kui-spec-renderer-toc-item-color-text-hover, var(--kui-spec-renderer-color-text, var(--kui-color-text-neutral-stronger, $kui-color-text-neutral-stronger)));
   }
 
@@ -30,7 +30,7 @@
   }
 
   &.active {
-    background-color: var(--kui-spec-renderer-toc-item-color-background-selected, var(--kui-spec-renderer-color-background-primary-hover, var(--kui-color-background-transparent, $kui-color-background-transparent)));
+    background-color: var(--kui-spec-renderer-color-background-selected, var(--kui-color-background-transparent, $kui-color-background-transparent));
     color: var(--kui-spec-renderer-toc-item-color-text-selected, var(--kui-spec-renderer-color-text-primary, var(--kui-color-text-primary, $kui-color-text-primary)));
     font-weight: var(--kui-spec-renderer-toc-item-font-weight-selected, var(--kui-spec-renderer-toc-item-font-weight, var(--kui-font-weight-regular, $kui-font-weight-regular)));
   }

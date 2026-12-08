@@ -11,8 +11,9 @@
     /* Base tokens - these alone theme the whole renderer */
     --kui-spec-renderer-border-radius: 4px;
     --kui-spec-renderer-color-background: #ffffff;
+    --kui-spec-renderer-color-background-hover: #ffe600;
     --kui-spec-renderer-color-background-neutral: #f2f2f2;
-    --kui-spec-renderer-color-background-primary-hover: #ffe600;
+    --kui-spec-renderer-color-background-selected: #ffe600;
     --kui-spec-renderer-color-border: #000000;
     --kui-spec-renderer-color-text: #000000;
     --kui-spec-renderer-color-text-neutral: #1a1a1a;
@@ -75,11 +76,11 @@
     --kui-spec-renderer-section-padding-x: 16px;
 
     /* Dedicated tokens - fine-tuning on top of the base tokens: larger text, and black text on the yellow highlight */
-    --kui-spec-renderer-pager-color-background-hover: #ffe600;
-    --kui-spec-renderer-pager-color-text-hover: #000000;
-    --kui-spec-renderer-page-title-font-size: 36px;
-    --kui-spec-renderer-page-title-font-weight: 800;
-    --kui-spec-renderer-page-title-line-height: 44px;
+    --kui-spec-renderer-page-navigation-color-background-hover: #ffe600;
+    --kui-spec-renderer-page-navigation-color-text-hover: #000000;
+    --kui-spec-renderer-operation-title-font-size: 36px;
+    --kui-spec-renderer-operation-title-font-weight: 800;
+    --kui-spec-renderer-operation-title-line-height: 44px;
     --kui-spec-renderer-schema-property-color-border: #737373;
     --kui-spec-renderer-schema-property-readonly-color-text: #5b2a86;
     --kui-spec-renderer-schema-property-required-color-text: #b00020;
@@ -92,9 +93,8 @@
     --kui-spec-renderer-subsection-padding-x: 12px;
     --kui-spec-renderer-subsection-padding-y: 10px;
     --kui-spec-renderer-toc-color-background: #ffffff;
-    --kui-spec-renderer-toc-group-title-font-size: 13px;
-    --kui-spec-renderer-toc-group-title-font-weight: 800;
-    --kui-spec-renderer-toc-item-color-background-hover: #e6e6e6;
+    --kui-spec-renderer-toc-group-font-size: 13px;
+    --kui-spec-renderer-toc-group-font-weight: 800;
     --kui-spec-renderer-toc-item-color-text-selected: #000000;
     --kui-spec-renderer-toc-item-font-size: 16px;
     --kui-spec-renderer-toc-item-font-weight-selected: 700;

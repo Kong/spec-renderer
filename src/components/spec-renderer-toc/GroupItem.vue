@@ -126,9 +126,9 @@ watch(() => (props.item.initiallyExpanded), (newValue) => {
     }
 
     > button {
-      color: var(--kui-spec-renderer-toc-group-title-color-text, var(--kui-spec-renderer-color-text, var(--kui-color-text, $kui-color-text)));
-      font-size: var(--kui-spec-renderer-toc-group-title-font-size, var(--kui-font-size-20, $kui-font-size-20));
-      font-weight: var(--kui-spec-renderer-toc-group-title-font-weight, var(--kui-font-weight-semibold, $kui-font-weight-semibold));
+      color: var(--kui-spec-renderer-toc-group-color-text, var(--kui-spec-renderer-color-text, var(--kui-color-text, $kui-color-text)));
+      font-size: var(--kui-spec-renderer-toc-group-font-size, var(--kui-font-size-20, $kui-font-size-20));
+      font-weight: var(--kui-spec-renderer-toc-group-font-weight, var(--kui-font-weight-semibold, $kui-font-weight-semibold));
       line-height: var(--kui-line-height-20, $kui-line-height-20);
       text-transform: uppercase;
     }

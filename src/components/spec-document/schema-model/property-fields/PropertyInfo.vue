@@ -192,7 +192,7 @@ function handleSelectChange(selecteditem: SelectItem) {
         // fixing mixed-decls deprecation: https://sass-lang.com/d/mixed-decls
         // stylelint-disable-next-line no-duplicate-selectors
         & {
-          color: var(--kui-spec-renderer-select-color-text, var(--kui-spec-renderer-color-text, var(--kui-color-text-neutral-strong, $kui-color-text-neutral-strong)));
+          color: var(--kui-spec-renderer-color-text, var(--kui-color-text-neutral-strong, $kui-color-text-neutral-strong));
           height: var(--kui-icon-size-40, $kui-icon-size-40);
         }
       }
