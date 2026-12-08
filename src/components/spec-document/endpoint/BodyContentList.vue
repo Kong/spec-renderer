@@ -79,6 +79,7 @@ function parseSchema(schema: SchemaObject) {
     color: var(--kui-spec-renderer-section-title-color-text, var(--kui-spec-renderer-color-text, var(--kui-color-text, $kui-color-text)));
     font-size: var(--kui-font-size-30, $kui-font-size-30);
     line-height: var(--kui-line-height-30, $kui-line-height-30);
+    margin: var(--kui-space-0, $kui-space-0);
     overflow-wrap: anywhere;
   }
 }

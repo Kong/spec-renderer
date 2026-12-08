@@ -66,3 +66,30 @@ watch(fineTune, (enabled) => {
   }
   localStorage.setItem(FINE_TUNE_STORAGE_KEY, String(enabled))
 }, { immediate: true })
+
+// Alt+Shift+F (Option+Shift+F on macOS) toggles the fine-tuned tokens from anywhere on the page, to compare a theme with and without them.
+// Matches `code` rather than `key`, because Option changes the typed character on macOS.
+const toggleFineTuneOnShortcut = (event: KeyboardEvent): void => {
+  if (!event.altKey || !event.shiftKey || event.ctrlKey || event.metaKey || event.code !== 'KeyF' || !selectedTheme.value) {
+    return
+  }
+
+  // leave the shortcut to text fields, so it never interrupts typing in Try It
+  const target = event.target
+  const isTextEntry = (target instanceof HTMLElement && target.isContentEditable) ||
+    target instanceof HTMLTextAreaElement ||
+    (target instanceof HTMLInputElement && !['checkbox', 'radio', 'button', 'submit', 'reset'].includes(target.type))
+  if (isTextEntry) {
+    return
+  }
+
+  event.preventDefault()
+  fineTune.value = !fineTune.value
+}
+
+document.addEventListener('keydown', toggleFineTuneOnShortcut)
+
+// Hot reload runs this module again with fresh refs; without this, the previous listener stays behind toggling its stale copy
+import.meta.hot?.dispose(() => {
+  document.removeEventListener('keydown', toggleFineTuneOnShortcut)
+})

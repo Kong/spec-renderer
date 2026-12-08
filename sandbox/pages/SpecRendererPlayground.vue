@@ -102,7 +102,12 @@
           :disabled="!selectedTheme"
           type="checkbox"
         >
-        <label for="theme-fine-tune">Fine-tuned tokens</label>
+        <label
+          for="theme-fine-tune"
+          title="Toggle with Alt+Shift+F (Option+Shift+F on macOS)"
+        >
+          Fine-tuned tokens (Alt+Shift+F)
+        </label>
         |
         <label for="navigation-type">Navigation: &nbsp;</label>
         <select

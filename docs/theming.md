@@ -206,7 +206,7 @@ A section nested in another one, the collapsible title of a body schema (for exa
 
 | Token | Falls back to | Styles |
 |-------|---------------|--------|
-| `--kui-spec-renderer-section-border-radius` | `--kui-spec-renderer-border-radius`, then `--kui-border-radius-0` | Corners of a boxed section and of its header |
+| `--kui-spec-renderer-section-border-radius` | `--kui-spec-renderer-border-radius`, then `--kui-border-radius-0` | Corners of a boxed section and of its header. Nested sections use it too, so their corners always match |
 | `--kui-spec-renderer-section-border-width` | `--kui-border-width-0` | Border around a section. Anything above 0 boxes the sections |
 | `--kui-spec-renderer-section-color-background` | transparent | Section background |
 | `--kui-spec-renderer-section-color-border` | `--kui-spec-renderer-color-border`, then `--kui-color-border` | Border of a boxed section and the divider under a section title |
@@ -235,7 +235,6 @@ Nested sections (body schema titles). To box only these, for example on flat sec
 
 | Token | Falls back to | Styles |
 |-------|---------------|--------|
-| `--kui-spec-renderer-subsection-border-radius` | `--kui-spec-renderer-section-border-radius`, then `--kui-spec-renderer-border-radius`, then `--kui-border-radius-0` | Corners of the nested section box, and of its header (top corners, or all four when collapsed) |
 | `--kui-spec-renderer-subsection-border-width` | `--kui-spec-renderer-section-border-width`, then `--kui-border-width-0` | Border around the nested section, in the section border color. Anything above 0 boxes it |
 | `--kui-spec-renderer-subsection-color-background` | `--kui-spec-renderer-section-color-background`, then transparent | Nested section background, behind its fields |
 | `--kui-spec-renderer-subsection-header-color-background` | `--kui-spec-renderer-section-header-color-background`, then transparent | Background of the nested section's title bar |
