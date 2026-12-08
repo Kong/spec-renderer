@@ -23,8 +23,7 @@
     --kui-spec-renderer-font-family-code: Menlo, Consolas, "Courier New", monospace;
     --kui-spec-renderer-font-family-heading: Menlo, Consolas, "Courier New", monospace;
 
-    /* Control corners: selects, sidebar items, value chips and badges */
-    --kui-spec-renderer-select-border-radius: 2px;
+    /* Control corners: sidebar items, value chips and badges */
     --kui-spec-renderer-toc-item-border-radius: 2px;
     --kui-spec-renderer-schema-property-value-border-radius: 2px;
     --kui-badge-border-radius: 2px;

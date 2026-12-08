@@ -47,7 +47,7 @@ A dedicated token name reads as `--kui-spec-renderer-{part}-{property}-{variant}
 
 ## Base tokens
 
-Thirteen tokens theme the whole renderer. Each one feeds every dedicated token for the same role, so for example `--kui-spec-renderer-color-border` colors every border and divider. While a base token is unset, each part keeps its own default. Keep `--kui-spec-renderer-color-text` a readable, near-neutral color: it colors body text, so a saturated value makes long descriptions hard to read.
+Twelve tokens theme the whole renderer. Each one feeds every dedicated token for the same role, so for example `--kui-spec-renderer-color-border` colors every border and divider. While a base token is unset, each part keeps its own default. Keep `--kui-spec-renderer-color-text` a readable, near-neutral color: it colors body text, so a saturated value makes long descriptions hard to read.
 
 | Token | Falls back to | Styles |
 |-------|---------------|--------|
@@ -64,7 +64,7 @@ Thirteen tokens theme the whole renderer. Each one feeds every dedicated token f
 | `--kui-spec-renderer-font-family-heading` | inherited from the host page | Page and section titles. A global `h2`, `h3` or `h4` font rule on the host page still wins over it |
 | `--kui-spec-renderer-font-family-text` | inherited from the host page | Body text everywhere the renderer draws its own text. A global body font rule on the host page still wins over it |
 
-A complete light theme in thirteen lines:
+A complete light theme in twelve lines:
 
 ```css
 :root {
@@ -252,14 +252,9 @@ The response status and media type next to a section title are [selects](#select
 
 The buttons that open a select menu. Most are compact bordered pickers: the response status and media type in section headers (and the plain label shown when there is only one option), the example pickers in sample panel headers, the schema variant pickers in property titles, the security scheme, request sample, response view and callback pickers, and the AsyncAPI protocol picker. The borderless ones are the request sample language picker and the server variable pickers. The menus they open follow the [KDropdown and KPop](#kongponents-tokens) tokens. A picker has the `--kui-spec-renderer-color-background-hover` background on hover, and `--kui-spec-renderer-color-background-selected` while its menu is open.
 
-Picker borders follow `--kui-spec-renderer-color-border`, and picker text follows `--kui-spec-renderer-color-text` (schema variant and server variable pickers keep their own neutral text color when it is unset).
+Picker borders follow `--kui-spec-renderer-color-border`. Picker text follows `--kui-spec-renderer-color-text` (schema variant and server variable pickers keep their own neutral text color while it is unset), and `--kui-spec-renderer-color-text-primary` on hover and while the menu is open. Picker corners follow the [KButton](#kongponents-tokens) token `--kui-button-border-radius-medium`, like the other buttons in the renderer, and stay at `--kui-border-radius-20` while it is unset.
 
-| Token | Falls back to | Styles |
-|-------|---------------|--------|
-| `--kui-spec-renderer-select-border-radius` | `--kui-border-radius-20` | Picker corners |
-| `--kui-spec-renderer-select-color-text-hover` | `--kui-spec-renderer-color-text-primary`, then `--kui-color-text-primary-stronger` | Picker text on hover and while its menu is open |
-
-The defaults for the hover and open states come from the semantic primary colors, which some dark semantic themes map to light blues, so a dark theme should set all four color tokens, along with the [KDropdown and KPop](#kongponents-tokens) tokens for the menu.
+The defaults for the hover and open states come from the semantic primary colors, which some dark semantic themes map to light blues, so a dark theme should set `--kui-spec-renderer-color-background-hover`, `--kui-spec-renderer-color-background-selected` and `--kui-spec-renderer-color-text-primary`, along with the [KDropdown and KPop](#kongponents-tokens) tokens for the menu.
 
 ### Schema properties
 
@@ -319,7 +314,7 @@ Where one of these tokens plays the same role as a base token, it falls back to 
 | Kongponents component | Tokens | Spec renderer elements |
 |-----------------------|--------|------------------------|
 | KBadge | `--kui-badge-border-radius`, `-font-size`, `-font-weight`, `-line-height`, `-padding-small`, `-padding-x`, `-padding-y`, `-color-background-{neutral,info,success,warning}`, `-color-text-{neutral,info,success,warning}` | Label badges: data type, `DEPRECATED`, `WEBHOOK` and the OAuth status badge. The `primary` badge type reads the `info` tokens. Schema variant labels (`One Of`, `Any Of`, `All Of`) read the `neutral` colors and the border radius. Method badges read the border radius and font weight |
-| KButton | `--kui-button-*` for the `primary`, `secondary` and `tertiary` appearances in the `medium` size | The Try It button and its dropdown, the Try It file pickers and "Clear credentials" button, the Authorize button, the custom server URL buttons, the Download dropdown and the "API documentation editor" button |
+| KButton | `--kui-button-*` for the `primary`, `secondary` and `tertiary` appearances in the `medium` size | The Try It button and its dropdown, the Try It file pickers and "Clear credentials" button, the Authorize button, the custom server URL buttons, the Download dropdown and the "API documentation editor" button. `--kui-button-border-radius-medium` also sets the [select](#selects) picker corners |
 | KCodeBlock | `--kui-code-block-color-background`, `--kui-code-block-line-number-color-text` | Highlighted request and response samples, the editable request body and code blocks in markdown descriptions |
 | KDropdown and KPop | `--kui-dropdown-border-radius`, `--kui-dropdown-color-border`, `--kui-dropdown-item-*`, `--kui-pop-color-background`, `--kui-pop-shadow` | Select and dropdown menus. KDropdown is built on KPop, so the menu background and shadow come from the popover tokens |
 | KExternalLink | `--kui-link-color-text`, `--kui-link-color-text-hover`, `--kui-link-text-decoration`, `--kui-link-text-decoration-hover` | Links in markdown descriptions and in the overview's Additional Information |

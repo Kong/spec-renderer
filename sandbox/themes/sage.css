@@ -21,8 +21,7 @@
     --kui-spec-renderer-font-family-code: "SF Mono", Menlo, Consolas, monospace;
     --kui-spec-renderer-font-family-heading: Seravek, "Gill Sans Nova", Ubuntu, Calibri, sans-serif;
 
-    /* Control corners: selects, sidebar items, value chips and badges */
-    --kui-spec-renderer-select-border-radius: 10px;
+    /* Control corners: sidebar items, value chips and badges */
     --kui-spec-renderer-toc-item-border-radius: 10px;
     --kui-spec-renderer-schema-property-value-border-radius: 10px;
     --kui-badge-border-radius: 10px;

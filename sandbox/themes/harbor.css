@@ -21,8 +21,7 @@
     --kui-spec-renderer-font-family-code: "SF Mono", Menlo, Consolas, monospace;
     --kui-spec-renderer-font-family-heading: "Avenir Next", Avenir, "Segoe UI", sans-serif;
 
-    /* Control corners: selects, sidebar items, value chips and badges */
-    --kui-spec-renderer-select-border-radius: 100px;
+    /* Control corners: sidebar items, value chips and badges */
     --kui-spec-renderer-toc-item-border-radius: 100px;
     --kui-spec-renderer-schema-property-value-border-radius: 100px;
     --kui-badge-border-radius: 100px;

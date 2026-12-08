@@ -21,8 +21,7 @@
     --kui-spec-renderer-font-family-code: Menlo, Consolas, "Courier New", monospace;
     --kui-spec-renderer-font-family-heading: "Helvetica Neue", Helvetica, Arial, sans-serif;
 
-    /* Control corners: selects, sidebar items, value chips and badges */
-    --kui-spec-renderer-select-border-radius: 0px;
+    /* Control corners: sidebar items, value chips and badges */
     --kui-spec-renderer-toc-item-border-radius: 0px;
     --kui-spec-renderer-schema-property-value-border-radius: 0px;
     --kui-badge-border-radius: 0px;

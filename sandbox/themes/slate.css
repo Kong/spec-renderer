@@ -23,8 +23,7 @@
     --kui-spec-renderer-font-family-code: "SF Mono", Menlo, Consolas, monospace;
     --kui-spec-renderer-font-family-heading: system-ui, -apple-system, "Segoe UI", sans-serif;
 
-    /* Control corners: selects, sidebar items, value chips and badges */
-    --kui-spec-renderer-select-border-radius: 6px;
+    /* Control corners: sidebar items, value chips and badges */
     --kui-spec-renderer-toc-item-border-radius: 6px;
     --kui-spec-renderer-schema-property-value-border-radius: 6px;
     --kui-badge-border-radius: 6px;

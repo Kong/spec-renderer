@@ -21,8 +21,7 @@
     --kui-spec-renderer-font-family-code: Menlo, Consolas, monospace;
     --kui-spec-renderer-font-family-heading: Verdana, Geneva, "Segoe UI", sans-serif;
 
-    /* Control corners: selects, sidebar items, value chips and badges */
-    --kui-spec-renderer-select-border-radius: 4px;
+    /* Control corners: sidebar items, value chips and badges */
     --kui-spec-renderer-toc-item-border-radius: 4px;
     --kui-spec-renderer-schema-property-value-border-radius: 4px;
     --kui-badge-border-radius: 4px;
@@ -89,7 +88,6 @@
     --kui-spec-renderer-section-title-font-size: 20px;
     --kui-spec-renderer-section-title-font-weight: 800;
     --kui-spec-renderer-section-title-line-height: 28px;
-    --kui-spec-renderer-select-color-text-hover: #000000;
     --kui-spec-renderer-subsection-padding-x: 12px;
     --kui-spec-renderer-subsection-padding-y: 10px;
     --kui-spec-renderer-toc-color-background: #ffffff;
