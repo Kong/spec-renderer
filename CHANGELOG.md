@@ -1,3 +1,10 @@
+## [1.117.10](https://github.com/Kong/spec-renderer/compare/v1.117.9...v1.117.10) (2026-12-08)
+
+
+### Bug Fixes
+
+* **deps:** update all non-major dependencies with stable versions ([#1075](https://github.com/Kong/spec-renderer/issues/1075)) ([ce03b6f](https://github.com/Kong/spec-renderer/commit/ce03b6fb1519ec9679fd7094e6e12a222b6acf01))
+
 ## [1.117.9](https://github.com/Kong/spec-renderer/compare/v1.117.8...v1.117.9) (2026-11-27)
 
 
