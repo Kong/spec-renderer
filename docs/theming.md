@@ -155,7 +155,7 @@ An item has the `--kui-spec-renderer-color-background-hover` background on hover
 | Token | Falls back to | Styles |
 |-------|---------------|--------|
 | `--kui-spec-renderer-toc-color-background` | `--kui-spec-renderer-color-background-neutral`, then `--kui-color-background` in `SpecRenderer`, transparent in a standalone `SpecRendererToc` | Background of the table of contents, its "Powered by" footer, and its list in the small-screen slideout |
-| `--kui-spec-renderer-toc-color-border-divider` | `--kui-spec-renderer-color-border`, then `--kui-color-border` | Dividers between top-level groups and above the "Powered by" footer |
+| `--kui-spec-renderer-toc-color-border` | `--kui-spec-renderer-color-border`, then `--kui-color-border` | Dividers between top-level groups and above the "Powered by" footer |
 | `--kui-spec-renderer-toc-group-color-text` | `--kui-spec-renderer-color-text`, then `--kui-color-text` (`--kui-color-text-neutral-stronger` for labels) | Top-level group titles (`ENDPOINTS`, `SCHEMAS`) and label items |
 | `--kui-spec-renderer-toc-group-font-size` | `--kui-font-size-20` | Top-level group titles and label items |
 | `--kui-spec-renderer-toc-group-font-weight` | `--kui-font-weight-semibold` | Top-level group titles and label items |

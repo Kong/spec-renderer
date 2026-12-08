@@ -77,7 +77,7 @@
 
     /* Dark sidebar - the sidebar tokens override the light base colors there */
     --kui-spec-renderer-toc-color-background: #0f172a;
-    --kui-spec-renderer-toc-color-border-divider: #1e293b;
+    --kui-spec-renderer-toc-color-border: #1e293b;
     --kui-spec-renderer-toc-group-color-text: #5eead4;
     --kui-spec-renderer-toc-item-color-text: #cbd5e1;
     --kui-spec-renderer-toc-item-font-weight-selected: 600;
