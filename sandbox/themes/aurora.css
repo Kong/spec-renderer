@@ -10,10 +10,9 @@
   [data-spec-renderer-theme="aurora"] {
     /* Base tokens - these alone theme the whole renderer */
     --kui-spec-renderer-border-radius: 12px;
-    --kui-spec-renderer-border-radius-small: 6px;
     --kui-spec-renderer-color-background: #ffffff;
     --kui-spec-renderer-color-background-neutral: #f8f6ff;
-    --kui-spec-renderer-color-background-primary: #ede9fe;
+    --kui-spec-renderer-color-background-primary-hover: #ede9fe;
     --kui-spec-renderer-color-border: #e4ddff;
     --kui-spec-renderer-color-text: #2e1065;
     --kui-spec-renderer-color-text-neutral: #4a4566;
@@ -70,7 +69,7 @@
     --kui-spec-renderer-section-padding-x: 16px;
 
     /* Dedicated tokens - fine-tuning on top of the base tokens */
-    --kui-spec-renderer-page-header-title-font-weight: 800;
+    --kui-spec-renderer-page-title-font-weight: 800;
     --kui-spec-renderer-schema-property-readonly-color-text: #0e7490;
     --kui-spec-renderer-schema-property-required-color-text: #db2777;
     --kui-spec-renderer-schema-property-value-border-radius: 100px;

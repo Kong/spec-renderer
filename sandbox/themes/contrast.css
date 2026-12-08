@@ -10,10 +10,9 @@
   [data-spec-renderer-theme="contrast"] {
     /* Base tokens - these alone theme the whole renderer */
     --kui-spec-renderer-border-radius: 4px;
-    --kui-spec-renderer-border-radius-small: 4px;
     --kui-spec-renderer-color-background: #ffffff;
     --kui-spec-renderer-color-background-neutral: #f2f2f2;
-    --kui-spec-renderer-color-background-primary: #ffe600;
+    --kui-spec-renderer-color-background-primary-hover: #ffe600;
     --kui-spec-renderer-color-border: #000000;
     --kui-spec-renderer-color-text: #000000;
     --kui-spec-renderer-color-text-neutral: #1a1a1a;
@@ -70,12 +69,12 @@
     --kui-spec-renderer-section-padding-x: 16px;
 
     /* Dedicated tokens - fine-tuning on top of the base tokens: larger text, and black text on the yellow highlight */
-    --kui-spec-renderer-document-navigation-color-background-hover: #ffe600;
-    --kui-spec-renderer-document-navigation-color-text-hover: #000000;
+    --kui-spec-renderer-pager-color-background-hover: #ffe600;
+    --kui-spec-renderer-pager-color-text-hover: #000000;
     --kui-spec-renderer-method-badge-font-weight: 800;
-    --kui-spec-renderer-page-header-title-font-size: 36px;
-    --kui-spec-renderer-page-header-title-font-weight: 800;
-    --kui-spec-renderer-page-header-title-line-height: 44px;
+    --kui-spec-renderer-page-title-font-size: 36px;
+    --kui-spec-renderer-page-title-font-weight: 800;
+    --kui-spec-renderer-page-title-line-height: 44px;
     --kui-spec-renderer-schema-property-color-border: #737373;
     --kui-spec-renderer-schema-property-description-color-text: #000000;
     --kui-spec-renderer-schema-property-readonly-color-text: #5b2a86;

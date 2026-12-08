@@ -218,6 +218,8 @@ watch(() => ({
 
   .spec-renderer-content {
     display: flex;
+    // set on the wrapper content rather than each text element, so that with no theme font everything still follows the host page's text styles
+    font-family: var(--kui-spec-renderer-font-family-text, inherit);
     min-height: 100vh;
     position: relative;
 

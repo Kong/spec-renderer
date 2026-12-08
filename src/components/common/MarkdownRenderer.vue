@@ -198,9 +198,9 @@ html.dark,
     // Inline code within the content area
     p code,
     td code {
-      background: var(--kui-spec-renderer-markdown-code-color-background, var(--kui-spec-renderer-color-background-neutral, var(--kui-color-background-neutral-weaker, $kui-color-background-neutral-weaker)));
+      background: var(--kui-spec-renderer-inline-code-color-background, var(--kui-spec-renderer-color-background-neutral, var(--kui-color-background-neutral-weaker, $kui-color-background-neutral-weaker)));
       border-radius: var(--kui-border-radius-20, $kui-border-radius-20);
-      color: var(--kui-spec-renderer-markdown-code-color-text, var(--kui-spec-renderer-color-text, var(--kui-color-text, $kui-color-text)));
+      color: var(--kui-spec-renderer-inline-code-color-text, var(--kui-spec-renderer-color-text, var(--kui-color-text, $kui-color-text)));
       font-size: var(--kui-font-size-20, $kui-font-size-20);
       overflow-wrap: break-word;
       padding: var(--kui-space-10, $kui-space-10) var(--kui-space-20, $kui-space-20);

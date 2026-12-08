@@ -51,7 +51,7 @@ defineProps({
   // fixing mixed-decls deprecation: https://sass-lang.com/d/mixed-decls
   // stylelint-disable-next-line no-duplicate-selectors
   & {
-    border-radius: var(--kui-badge-border-radius, var(--kui-spec-renderer-border-radius-small, var(--kui-border-radius-20, $kui-border-radius-20)));
+    border-radius: var(--kui-badge-border-radius, var(--kui-border-radius-20, $kui-border-radius-20));
     display: inline-block;
     font-size: var(--kui-badge-font-size, var(--kui-font-size-20, $kui-font-size-20));
     font-weight: var(--kui-badge-font-weight, var(--kui-font-weight-semibold, $kui-font-weight-semibold));

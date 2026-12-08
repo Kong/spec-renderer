@@ -93,7 +93,7 @@ const bindingEntries = computed((): Array<[string, any]> =>
   .protocol-selector {
     :deep(.trigger-button) {
       border: var(--kui-border-width-10, $kui-border-width-10) solid var(--kui-spec-renderer-select-color-border, var(--kui-spec-renderer-color-border, var(--kui-color-border, $kui-color-border)));
-      border-radius: var(--kui-spec-renderer-select-border-radius, var(--kui-spec-renderer-border-radius-small, var(--kui-border-radius-20, $kui-border-radius-20)));
+      border-radius: var(--kui-spec-renderer-select-border-radius, var(--kui-border-radius-20, $kui-border-radius-20));
       font-family: var(--kui-spec-renderer-font-family-code, var(--kui-font-family-code, $kui-font-family-code));
       font-size: var(--kui-font-size-20, $kui-font-size-20);
       font-weight: var(--kui-font-weight-regular, $kui-font-weight-regular);
@@ -105,7 +105,7 @@ const bindingEntries = computed((): Array<[string, any]> =>
   :deep(.protocol-badge) {
     background-color: var(--kui-color-background-transparent, $kui-color-background-transparent);
     border: var(--kui-border-width-10, $kui-border-width-10) solid var(--kui-spec-renderer-select-color-border, var(--kui-spec-renderer-color-border, var(--kui-color-border, $kui-color-border)));
-    border-radius: var(--kui-spec-renderer-select-border-radius, var(--kui-spec-renderer-border-radius-small, var(--kui-border-radius-20, $kui-border-radius-20)));
+    border-radius: var(--kui-spec-renderer-select-border-radius, var(--kui-border-radius-20, $kui-border-radius-20));
     font-family: var(--kui-spec-renderer-font-family-code, var(--kui-font-family-code, $kui-font-family-code));
     font-size: var(--kui-font-size-20, $kui-font-size-20);
     font-weight: var(--kui-font-weight-regular, $kui-font-weight-regular);

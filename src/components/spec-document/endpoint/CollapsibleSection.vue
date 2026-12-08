@@ -66,7 +66,7 @@ const toggleState = (e: Event) => {
   // (HttpRequest wraps the parameter and body sections, HttpCallbacks wraps the callback body, AsyncAPI adds
   // a wrapper div), so they share no flex container a `gap` could be set on.
   // !important, like CollapsablePanel's margin, so that SpecDocument's `.reset-margin *` does not cancel the gap.
-  // Named `-gap` like --kui-card-gap, which use-proper-token only accepts on margins when named `-space`.
+  // use-proper-token allows component tokens ending in `-gap` on margins, like `--kui-card-gap`.
   margin-bottom: var(--kui-spec-renderer-section-gap, var(--kui-space-0, $kui-space-0)) !important;
 
   .endpoint-collapsible-section-header {

@@ -12,10 +12,9 @@
   [data-spec-renderer-theme="slate"] {
     /* Base tokens - these alone theme the whole renderer */
     --kui-spec-renderer-border-radius: 6px;
-    --kui-spec-renderer-border-radius-small: 6px;
     --kui-spec-renderer-color-background: #0d1117;
     --kui-spec-renderer-color-background-neutral: #161b22;
-    --kui-spec-renderer-color-background-primary: #1c2d4a;
+    --kui-spec-renderer-color-background-primary-hover: #1c2d4a;
     --kui-spec-renderer-color-border: #30363d;
     --kui-spec-renderer-color-text: #e6edf3;
     --kui-spec-renderer-color-text-neutral: #8b949e;
@@ -72,7 +71,7 @@
     --kui-spec-renderer-subsection-padding-y: 8px;
 
     /* Dedicated tokens - fine-tuning on top of the base tokens */
-    --kui-spec-renderer-page-header-title-font-weight: 700;
+    --kui-spec-renderer-page-title-font-weight: 700;
     --kui-spec-renderer-panel-color-background-inset: #010409;
     --kui-spec-renderer-schema-property-description-color-text: #c9d1d9;
     --kui-spec-renderer-schema-property-readonly-color-text: #d2a8ff;

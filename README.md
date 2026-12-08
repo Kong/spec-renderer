@@ -239,7 +239,7 @@ See [docs/oauth-pkce.md](./docs/oauth-pkce.md) for setup, the callback page, ide
 
 The renderer is themeable with CSS custom properties that follow the [`@kong/design-tokens`](https://github.com/Kong/design-tokens) conventions. All of them are unset by default, so the renderer looks the same until you set them.
 
-Most themes only need the eleven base tokens, which the whole renderer follows:
+Most themes only need the twelve base tokens, which the whole renderer follows:
 
 ```css
 :root {
@@ -248,12 +248,12 @@ Most themes only need the eleven base tokens, which the whole renderer follows:
   --kui-spec-renderer-color-text-primary: #7c3aed;
   --kui-spec-renderer-color-background: #ffffff;
   --kui-spec-renderer-color-background-neutral: #f8f6ff;
-  --kui-spec-renderer-color-background-primary: #ede9fe;
+  --kui-spec-renderer-color-background-primary-hover: #ede9fe;
   --kui-spec-renderer-color-border: #e4ddff;
   --kui-spec-renderer-border-radius: 12px;
-  --kui-spec-renderer-border-radius-small: 6px;
   --kui-spec-renderer-font-family-code: "SF Mono", Menlo, Consolas, monospace;
   --kui-spec-renderer-font-family-heading: Optima, Candara, "Segoe UI", sans-serif;
+  --kui-spec-renderer-font-family-text: Avenir, "Segoe UI", sans-serif;
 }
 ```
 
