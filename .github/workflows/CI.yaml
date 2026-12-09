@@ -131,7 +131,7 @@ jobs:
 
     steps:
       - name: Generate Kong token
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         id: app-token-kong
         with:
           client-id: ${{ vars.CORE_UI_GH_APP_READ_ID }}
@@ -161,7 +161,7 @@ jobs:
 
       - name: Semantic Release
         if: github.event_name == 'push'
-        uses: cycjimmy/semantic-release-action@b12c8f6015dc215fe37bc154d4ad456dd3833c90 # v6.0.0
+        uses: cycjimmy/semantic-release-action@ad51787758d9654d5a75150a89a6fa9b3ccef95e # v8.1.4
         env:
           # Since branch protections are on (pushing commits) you need to use a app token
           GITHUB_TOKEN: ${{ steps.app-token-kong.outputs.token }}
