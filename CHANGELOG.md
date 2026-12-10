@@ -1,3 +1,10 @@
+# [1.118.0](https://github.com/Kong/spec-renderer/compare/v1.117.11...v1.118.0) (2026-12-10)
+
+
+### Features
+
+* **theming:** add themeable component tokens ([#1072](https://github.com/Kong/spec-renderer/issues/1072)) ([f56c43a](https://github.com/Kong/spec-renderer/commit/f56c43a87a3c7be7ba2517182bdad89e407018ce))
+
 ## [1.117.11](https://github.com/Kong/spec-renderer/compare/v1.117.10...v1.117.11) (2026-12-08)
 
 
