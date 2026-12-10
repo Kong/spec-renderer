@@ -364,9 +364,11 @@ components:
 
   describe('OpenAPI version handling', () => {
     it.each([
+      { openapi: '3.0.2', specVersion: 'OAS 3.0', minimum: -2147483648, maximum: 2147483647 },
       { openapi: '3.0.3', specVersion: 'OAS 3.0', minimum: -2147483648, maximum: 2147483647 },
       { openapi: '3.1.0', specVersion: 'OAS 3.1', minimum: undefined, maximum: undefined },
       { openapi: '3.2.0', specVersion: 'OAS 3.2', minimum: undefined, maximum: undefined },
+      { openapi: '3.3.0', specVersion: 'OAS 3.2', minimum: undefined, maximum: undefined },
     ])('labels $openapi as $specVersion and only adds int32 range for 3.0', async ({ openapi, specVersion, minimum, maximum }) => {
       const specText = `
 openapi: ${openapi}
@@ -397,6 +399,20 @@ paths:
       expect(document.specVersion).toBe(specVersion)
       expect(count.minimum).toBe(minimum)
       expect(count.maximum).toBe(maximum)
+    })
+
+    it('does not parse OpenAPI 4 documents', async () => {
+      const specText = `
+openapi: 4.0.0
+info:
+  title: Future API
+  version: 1.0.0
+paths: {}
+`
+      const { parseSpecDocument, parsedDocument } = composables.useSchemaParser()
+      await parseSpecDocument(specText)
+
+      expect(parsedDocument.value).toBeUndefined()
     })
   })
 
