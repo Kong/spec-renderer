@@ -79,7 +79,7 @@ const toggleState = (e: Event) => {
     // set on the header rather than the title, so that with no theme font the title still follows the host page's heading styles
     font-family: var(--kui-spec-renderer-font-family-heading, inherit);
     justify-content: space-between;
-    padding: var(--kui-space-40, $kui-space-40) var(--kui-spec-renderer-section-padding-x, var(--kui-space-0, $kui-space-0));
+    padding: var(--kui-spec-renderer-section-padding-y, var(--kui-space-40, $kui-space-40)) var(--kui-spec-renderer-section-padding-x, var(--kui-space-0, $kui-space-0));
 
     // applies to the title slot and fallback title prop, both
     :slotted(h3) {
@@ -109,7 +109,7 @@ const toggleState = (e: Event) => {
 
   &:not(.border-visible) {
     >.endpoint-collapsible-section-header {
-      padding-bottom: var(--kui-space-20, $kui-space-20);
+      padding-bottom: var(--kui-spec-renderer-section-padding-y, var(--kui-space-20, $kui-space-20));
     }
 
     >.endpoint-collapsible-section-content {
@@ -129,7 +129,7 @@ const toggleState = (e: Event) => {
       background-color: var(--kui-spec-renderer-subsection-header-color-background, var(--kui-spec-renderer-section-header-color-background, var(--kui-color-background-transparent, $kui-color-background-transparent)));
       border-top-left-radius: var(--kui-spec-renderer-border-radius, var(--kui-border-radius-0, $kui-border-radius-0));
       border-top-right-radius: var(--kui-spec-renderer-border-radius, var(--kui-border-radius-0, $kui-border-radius-0));
-      padding: var(--kui-spec-renderer-subsection-padding-y, var(--kui-space-40, $kui-space-40)) var(--kui-spec-renderer-subsection-padding-x, var(--kui-spec-renderer-section-padding-x, var(--kui-space-0, $kui-space-0))) var(--kui-spec-renderer-subsection-padding-y, var(--kui-space-20, $kui-space-20));
+      padding: var(--kui-spec-renderer-subsection-padding-y, var(--kui-spec-renderer-section-padding-y, var(--kui-space-40, $kui-space-40))) var(--kui-spec-renderer-subsection-padding-x, var(--kui-spec-renderer-section-padding-x, var(--kui-space-0, $kui-space-0))) var(--kui-spec-renderer-subsection-padding-y, var(--kui-spec-renderer-section-padding-y, var(--kui-space-20, $kui-space-20)));
     }
 
     &:not([open]) > .endpoint-collapsible-section-header {

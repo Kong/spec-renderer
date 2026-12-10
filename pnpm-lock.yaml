@@ -297,14 +297,14 @@ importers:
         specifier: ^2.2.3
         version: 2.3.1
       '@kong/design-tokens':
-        specifier: 3.5.4-pr.751.eea3184.0
-        version: 3.5.4-pr.751.eea3184.0
+        specifier: 3.5.4-pr.751.be3cde1.0
+        version: 3.5.4-pr.751.be3cde1.0
       '@kong/eslint-config-kong-ui':
         specifier: 1.8.1
         version: 1.8.1(@typescript-eslint/parser@8.61.1(eslint@10.12.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3))(eslint@10.12.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3)
       '@kong/stylelint-plugin-design-tokens':
-        specifier: 2.0.5-pr.751.eea3184.0
-        version: 2.0.5-pr.751.eea3184.0(stylelint@17.16.0(supports-color@10.2.2)(typescript@5.9.3))
+        specifier: 2.0.5-pr.751.be3cde1.0
+        version: 2.0.5-pr.751.be3cde1.0(stylelint@17.16.0(supports-color@10.2.2)(typescript@5.9.3))
       '@semantic-release/changelog':
         specifier: ^7.0.0
         version: 7.0.0(semantic-release@25.0.9(supports-color@10.2.2)(typescript@5.9.3))
@@ -1194,8 +1194,8 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
-  '@kong/design-tokens@3.5.4-pr.751.eea3184.0':
-    resolution: {integrity: sha512-6fsyDuCufsrkp+vRz06gYougoTaomylftugRutbXWxotyQ03pFIE7cYUL6B8qo9zDH2RFwYMqzsReflVliykCw==}
+  '@kong/design-tokens@3.5.4-pr.751.be3cde1.0':
+    resolution: {integrity: sha512-LS0AkpwFJkJW67Qku3sBnCfy1cU/K1tN1qtUFeFqyuMLDWuWPUSNz76zXrT542BMhvjwM/dDTxF0IT0HGqA1CQ==}
     engines: {node: '>=20.19.5', pnpm: '>=10.28.2'}
 
   '@kong/eslint-config-kong-ui@1.8.1':
@@ -1220,8 +1220,8 @@ packages:
     peerDependencies:
       vue: '>= 3.3.4 < 4'
 
-  '@kong/stylelint-plugin-design-tokens@2.0.5-pr.751.eea3184.0':
-    resolution: {integrity: sha512-7sw09k0KjYeLbBWXvIXK8pFMKghsKGe+KQOnjzA5Riz4XnDHR73hnCcj+RpU2BbhsKpJdSgK/M+tJi6q8jUl+g==}
+  '@kong/stylelint-plugin-design-tokens@2.0.5-pr.751.be3cde1.0':
+    resolution: {integrity: sha512-p0eJqjV8Hhsk6V5EYyPU6vAaWArm87VWQxzaDiEO7WGGZsPLUznTSBTZaVu6uDcLDF7/pFZK8+uUojNKOTrOWQ==}
     engines: {node: '>=20.19.5', pnpm: '>=10.28.2'}
     peerDependencies:
       stylelint: '>=14.0.0'
@@ -6991,7 +6991,7 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@kong/design-tokens@3.5.4-pr.751.eea3184.0': {}
+  '@kong/design-tokens@3.5.4-pr.751.be3cde1.0': {}
 
   '@kong/eslint-config-kong-ui@1.8.1(@typescript-eslint/parser@8.61.1(eslint@10.12.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3))(eslint@10.12.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3)':
     dependencies:
@@ -7025,7 +7025,7 @@ snapshots:
     dependencies:
       vue: 3.5.47(typescript@5.9.3)
 
-  '@kong/stylelint-plugin-design-tokens@2.0.5-pr.751.eea3184.0(stylelint@17.16.0(supports-color@10.2.2)(typescript@5.9.3))':
+  '@kong/stylelint-plugin-design-tokens@2.0.5-pr.751.be3cde1.0(stylelint@17.16.0(supports-color@10.2.2)(typescript@5.9.3))':
     dependencies:
       stylelint: 17.16.0(supports-color@10.2.2)(typescript@5.9.3)
 

@@ -54,7 +54,7 @@ Twelve tokens theme the whole renderer. Each one feeds every dedicated token for
 | `--kui-spec-renderer-border-radius` | each part's own default | Corners of containers: panels, boxed sections, the endpoint bar, previous / next links and select menus |
 | `--kui-spec-renderer-color-background` | each part's own default | Surfaces: panel bodies, previous / next links, select menus and the small-screen menu |
 | `--kui-spec-renderer-color-background-hover` | each part's own default | Accent tint for hover states: pickers and menu items |
-| `--kui-spec-renderer-color-background-neutral` | each part's own default | Tinted areas: the sidebar, panel headers, the Try It and overview insets, the endpoint bar, code blocks and the previous / next hover |
+| `--kui-spec-renderer-color-background-neutral` | each part's own default | Tinted areas: the sidebar, panel headers, the Try It body, overview panel content, callback and AsyncAPI detail boxes, the endpoint bar, code blocks and the previous / next hover |
 | `--kui-spec-renderer-color-background-selected` | each part's own default | Accent tint for selected states: the selected sidebar item, open pickers, and pressed and selected menu items |
 | `--kui-spec-renderer-color-border` | `--kui-color-border` | Every border and divider |
 | `--kui-spec-renderer-color-text` | `--kui-color-text` | Text: body text, property descriptions, headings in markdown content, section, panel and sidebar group titles, the endpoint path, and picker and menu text |
@@ -216,6 +216,7 @@ A boxed section takes its corners from `--kui-spec-renderer-border-radius`, and 
 | `--kui-spec-renderer-section-gap` | `--kui-space-0` | Space below each section |
 | `--kui-spec-renderer-section-header-color-background` | transparent | Background of the title area |
 | `--kui-spec-renderer-section-padding-x` | `--kui-space-0` | Horizontal padding of the title area and the content |
+| `--kui-spec-renderer-section-padding-y` | `--kui-space-40` (`--kui-space-20` below the title of a section without a border) | Vertical padding of the title area |
 | `--kui-spec-renderer-section-title-color-text` | `--kui-spec-renderer-color-text`, then `--kui-color-text` (`--kui-color-text-neutral-strong` for the chevron) | Section titles, including the titles of nested body schemas, and their collapse chevron |
 | `--kui-spec-renderer-section-title-font-size` | `--kui-font-size-40` | Section title |
 | `--kui-spec-renderer-section-title-font-weight` | `--kui-font-weight-semibold` | Section title |
@@ -242,7 +243,7 @@ Nested sections (body schema titles). To box only these, for example on flat sec
 | `--kui-spec-renderer-subsection-color-background` | `--kui-spec-renderer-section-color-background`, then transparent | Nested section background, behind its fields |
 | `--kui-spec-renderer-subsection-header-color-background` | `--kui-spec-renderer-section-header-color-background`, then transparent | Background of the nested section's title bar |
 | `--kui-spec-renderer-subsection-padding-x` | `--kui-spec-renderer-section-padding-x`, then `--kui-space-0` | Horizontal padding of the nested section's title bar and content |
-| `--kui-spec-renderer-subsection-padding-y` | `--kui-space-40` (top), `--kui-space-20` (bottom) | Vertical padding of the nested section's title bar |
+| `--kui-spec-renderer-subsection-padding-y` | `--kui-spec-renderer-section-padding-y`, then `--kui-space-40` (top), `--kui-space-20` (bottom) | Vertical padding of the nested section's title bar |
 
 The nested section's border follows `--kui-spec-renderer-color-border`, and its title follows `--kui-spec-renderer-section-title-color-text` and `--kui-spec-renderer-font-family-heading`.
 
@@ -275,11 +276,10 @@ The text follows the base tokens: property names and value chip text read `--kui
 
 The bordered cards of the renderer, shared so that they stay consistent: the Try It panel and its Authentication, Parameters, Body and Response panels, the request sample, response and schema examples, callback samples, the overview's API Base URL, Security and Additional Information panels, and the endpoint bar's border.
 
-Panels take their corners, border and surface from `--kui-spec-renderer-border-radius`, `--kui-spec-renderer-color-border` and `--kui-spec-renderer-color-background`, and their header titles from `--kui-spec-renderer-color-text`.
+Panels take their corners, border and surface from `--kui-spec-renderer-border-radius`, `--kui-spec-renderer-color-border` and `--kui-spec-renderer-color-background`, and their header titles from `--kui-spec-renderer-color-text`. The tinted areas that hold other cards, like the Try It body and the overview panel content, follow `--kui-spec-renderer-color-background-neutral`.
 
 | Token | Falls back to | Styles |
 |-------|---------------|--------|
-| `--kui-spec-renderer-panel-color-background-inset` | `--kui-spec-renderer-color-background-neutral`, then `--kui-color-background-neutral-weakest` | Recessed areas that hold other panels or items: the Try It body, the overview panel content, and the callback and AsyncAPI detail boxes |
 | `--kui-spec-renderer-panel-header-color-background` | `--kui-spec-renderer-color-background-neutral`, then `--kui-color-background` | Panel headers |
 
 Panel headers also hold controls (selects, copy buttons, chevrons) that keep their own colors, so the header tokens suit tints of the surrounding theme rather than a strongly contrasting header.

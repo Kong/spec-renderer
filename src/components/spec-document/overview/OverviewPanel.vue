@@ -53,7 +53,7 @@ defineProps({
   }
 
   .overview-panel-content {
-    background-color: var(--kui-spec-renderer-panel-color-background-inset, var(--kui-spec-renderer-color-background-neutral, var(--kui-color-background-neutral-weakest, $kui-color-background-neutral-weakest)));
+    background-color: var(--kui-spec-renderer-color-background-neutral, var(--kui-color-background-neutral-weakest, $kui-color-background-neutral-weakest));
     padding: var(--kui-space-50, $kui-space-50);
   }
 }
