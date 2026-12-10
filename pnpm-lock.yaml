@@ -316,14 +316,14 @@ importers:
         specifier: ^2.2.4
         version: 2.3.1
       '@kong/design-tokens':
-        specifier: 3.5.3
-        version: 3.5.3
+        specifier: 3.6.0
+        version: 3.6.0
       '@kong/eslint-config-kong-ui':
         specifier: 1.8.1
         version: 1.8.1(@typescript-eslint/parser@8.61.1(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.9.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.9.3)
       '@kong/stylelint-plugin-design-tokens':
-        specifier: 2.0.3
-        version: 2.0.3(stylelint@18.2.0)
+        specifier: 2.1.0
+        version: 2.1.0(stylelint@18.2.0)
       '@semantic-release/changelog':
         specifier: ^7.0.0
         version: 7.0.0(semantic-release@26.0.2(supports-color@8.1.1))
@@ -1209,8 +1209,8 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
-  '@kong/design-tokens@3.5.3':
-    resolution: {integrity: sha512-wduCYnjcv9NKMEB1LVm8N0FfwUmidTo6PGAN8p6ae9SiZoT2INgYddT4t9KY5f/7LaubSiWSmiEVxXJR+ABDBA==}
+  '@kong/design-tokens@3.6.0':
+    resolution: {integrity: sha512-DSdMDw+vf/qie5jjhPIhzqNU/yCKtUlMNuyPRM+ApuZb/oWZJGnZcbYvC1dpYTDbnTQZ30qQkvmXIFaO0KA0Jg==}
     engines: {node: '>=20.19.5', pnpm: '>=10.28.2'}
 
   '@kong/eslint-config-kong-ui@1.8.1':
@@ -1235,8 +1235,8 @@ packages:
     peerDependencies:
       vue: '>= 3.3.4 < 4'
 
-  '@kong/stylelint-plugin-design-tokens@2.0.3':
-    resolution: {integrity: sha512-gQjshb59P0AEH5Y0Fa+rphgBEtXVwcxN/BNFPMv1alpCL2VQvM9w30HhNTM/m5by7P5uQdcxa9uStkYvZLXebQ==}
+  '@kong/stylelint-plugin-design-tokens@2.1.0':
+    resolution: {integrity: sha512-Z6f9i0c1RmkrNd9vEkHmyQnYZRbfSt/zF/g42pMwBwqqeY7IpLY/kXEy6Dk+yyuRW1FYyL5EqmOyIHNO4fIq+A==}
     engines: {node: '>=20.19.5', pnpm: '>=10.28.2'}
     peerDependencies:
       stylelint: '>=14.0.0'
@@ -6908,7 +6908,7 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@kong/design-tokens@3.5.3': {}
+  '@kong/design-tokens@3.6.0': {}
 
   '@kong/eslint-config-kong-ui@1.8.1(@typescript-eslint/parser@8.61.1(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.9.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.9.3)':
     dependencies:
@@ -6942,7 +6942,7 @@ snapshots:
     dependencies:
       vue: 3.5.47(typescript@5.9.3)
 
-  '@kong/stylelint-plugin-design-tokens@2.0.3(stylelint@18.2.0)':
+  '@kong/stylelint-plugin-design-tokens@2.1.0(stylelint@18.2.0)':
     dependencies:
       stylelint: 18.2.0
 
