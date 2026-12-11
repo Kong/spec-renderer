@@ -33,12 +33,17 @@ const isOas2 = (parsed: unknown): parsed is Spec =>
 const isOas3 = (parsed: unknown): parsed is OpenAPIObject =>
   isObject(parsed) &&
   'openapi' in parsed &&
-  Number.parseFloat(String((parsed as Partial<{ openapi: unknown }>).openapi)) >= 3
+  Number.parseInt(String((parsed as Partial<{ openapi: unknown }>).openapi)) === 3
 
 const isOas31 = (parsed: unknown): parsed is OpenAPIObject =>
   isObject(parsed) &&
   'openapi' in parsed &&
   Number.parseFloat(String((parsed as Partial<{ openapi: unknown }>).openapi)) === 3.1
+
+// newer 3.x minors fall back to 3.2
+const isOas32 = (parsed: unknown): parsed is OpenAPIObject =>
+  isOas3(parsed) &&
+  Number.parseFloat(String((parsed as Partial<{ openapi: unknown }>).openapi)) >= 3.2
 
 const OAS_MODEL_REGEXP = /((definitions|components)\/?(schemas)?)\//
 
@@ -50,6 +55,15 @@ export function transformOasToServiceNode(apiDescriptionDocument: unknown) {
       transformOas3Service,
       transformOas3Operation,
       SpecVersion.OAS31,
+    )
+  }
+  if (isOas32(apiDescriptionDocument)) {
+    return computeServiceNode(
+      { ...apiDescriptionDocument, jsonSchemaDialect: 'http://json-schema.org/draft-07/schema#' },
+      oas3SourceMap,
+      transformOas3Service,
+      transformOas3Operation,
+      SpecVersion.OAS32,
     )
   }
   if (isOas3(apiDescriptionDocument)) {
