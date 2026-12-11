@@ -1,3 +1,10 @@
+# [1.119.0](https://github.com/Kong/spec-renderer/compare/v1.118.0...v1.119.0) (2026-12-11)
+
+
+### Features
+
+* support parsing of openapi 3.2 specs [TDX-9675] ([#1090](https://github.com/Kong/spec-renderer/issues/1090)) ([0af499a](https://github.com/Kong/spec-renderer/commit/0af499ae81a7a985d69091f04d7622381c385365))
+
 # [1.118.0](https://github.com/Kong/spec-renderer/compare/v1.117.11...v1.118.0) (2026-12-10)
 
 
