@@ -214,7 +214,7 @@
     "node": ">=22.12.0"
   },
   "volta": {
-    "node": "24.22.3"
+    "node": "24.23.0"
   },
   "config": {
     "commitizen": {
@@ -226,5 +226,5 @@
       "jiraAppend": "]"
     }
   },
-  "packageManager": "pnpm@12.24.0"
+  "packageManager": "pnpm@12.25.1"
 }
