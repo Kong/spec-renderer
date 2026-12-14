@@ -1,3 +1,10 @@
+## [1.119.1](https://github.com/Kong/spec-renderer/compare/v1.119.0...v1.119.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* **deps:** update dependency chokidar to v6 ([#1095](https://github.com/Kong/spec-renderer/issues/1095)) ([e394a5f](https://github.com/Kong/spec-renderer/commit/e394a5f34ecb6219994f7b7bec0ed06fb061812d))
+
 # [1.119.0](https://github.com/Kong/spec-renderer/compare/v1.118.0...v1.119.0) (2026-12-11)
 
 
