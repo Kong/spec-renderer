@@ -196,6 +196,16 @@ describe('<TryItAuth />', () => {
     ])
   })
 
+  /**
+   * Waits for the debounced auth update to settle, by advancing the timers twice.
+   * Two windows are needed because a child panel can reschedule the debounce.
+   */
+  const settleAuthData = async () => {
+    await nextTick()
+    await vi.advanceTimersByTimeAsync(100)
+    await vi.advanceTimersByTimeAsync(100)
+  }
+
   it('omits empty credentials and removes cleared API keys from a combined requirement', async () => {
     vi.useFakeTimers()
     const schemeList = [
@@ -215,14 +225,12 @@ describe('<TryItAuth />', () => {
     await nextTick()
     await vi.advanceTimersByTimeAsync(100)
     authInputs.value = { 'Bearer-token': '', 'Key-token': '', 'Basic-username': '', 'Basic-password': '' }
-    await nextTick()
-    await vi.advanceTimersByTimeAsync(100)
+    await settleAuthData()
     expect(authHeadersMap.value[group.key]).toEqual([])
     expect(authQueryMap.value[group.key]).toBe('')
 
     authInputs.value = { 'Bearer-token': 'token', 'Key-token': '0', 'Query-token': 'query-key' }
-    await nextTick()
-    await vi.advanceTimersByTimeAsync(100)
+    await settleAuthData()
     expect(authHeadersMap.value[group.key]).toEqual([
       { name: 'Authorization', value: 'Bearer token' },
       { name: 'apikey', value: '0' },
@@ -230,8 +238,7 @@ describe('<TryItAuth />', () => {
     expect(authQueryMap.value[group.key]).toBe('api_key=query-key')
 
     authInputs.value = { 'Bearer-token': 'token', 'Key-token': '', 'Query-token': '' }
-    await nextTick()
-    await vi.advanceTimersByTimeAsync(100)
+    await settleAuthData()
     expect(authHeadersMap.value[group.key]).toEqual([{ name: 'Authorization', value: 'Bearer token' }])
     expect(authQueryMap.value[group.key]).toBe('')
 
@@ -252,8 +259,7 @@ describe('<TryItAuth />', () => {
     expect(code).not.toContain('apikey')
 
     authInputs.value = { 'Bearer-token': '   ', 'Key-token': '   ', 'Basic-username': 'user' }
-    await nextTick()
-    await vi.advanceTimersByTimeAsync(100)
+    await settleAuthData()
     expect(authHeadersMap.value[group.key]).toEqual([{ name: 'Authorization', value: `Basic ${btoa('user:')}` }])
   })
 
