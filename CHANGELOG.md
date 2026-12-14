@@ -1,3 +1,10 @@
+## [1.119.4](https://github.com/Kong/spec-renderer/compare/v1.119.3...v1.119.4) (2026-12-14)
+
+
+### Bug Fixes
+
+* **try-it:** wait for debounced auth updates in TryItAuth test [TDX-9758] ([#1100](https://github.com/Kong/spec-renderer/issues/1100)) ([ec04f29](https://github.com/Kong/spec-renderer/commit/ec04f2995195e6912d752cff57531a07ea488906))
+
 ## [1.119.3](https://github.com/Kong/spec-renderer/compare/v1.119.2...v1.119.3) (2026-12-14)
 
 
