@@ -316,8 +316,8 @@ importers:
         specifier: ^2.2.4
         version: 2.3.1
       '@kong/design-tokens':
-        specifier: 3.6.0
-        version: 3.6.0
+        specifier: 3.6.1
+        version: 3.6.1
       '@kong/eslint-config-kong-ui':
         specifier: 1.8.1
         version: 1.8.1(@typescript-eslint/parser@8.61.1(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.9.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.9.3)
@@ -1212,8 +1212,8 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
-  '@kong/design-tokens@3.6.0':
-    resolution: {integrity: sha512-DSdMDw+vf/qie5jjhPIhzqNU/yCKtUlMNuyPRM+ApuZb/oWZJGnZcbYvC1dpYTDbnTQZ30qQkvmXIFaO0KA0Jg==}
+  '@kong/design-tokens@3.6.1':
+    resolution: {integrity: sha512-hoBBi/bEIssH8tQvzoOPQ7U93pXQYUCEdNw5NGy8YnX5HuCPI6JZhEYMueS2ePM22MBCPMI6L99+95jYf2aFeg==}
     engines: {node: '>=20.19.5', pnpm: '>=10.28.2'}
 
   '@kong/eslint-config-kong-ui@1.8.1':
@@ -6918,7 +6918,7 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@kong/design-tokens@3.6.0': {}
+  '@kong/design-tokens@3.6.1': {}
 
   '@kong/eslint-config-kong-ui@1.8.1(@typescript-eslint/parser@8.61.1(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.9.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.9.3)':
     dependencies:
