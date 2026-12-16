@@ -54,7 +54,7 @@ defineProps({
     text-transform: uppercase;
   }
 
-  &.get, &.SEND {
+  &.get, &.SEND, &.query {
     @include badge-appearance(var(--kui-method-color-background-get, $kui-method-color-background-get),
     var(--kui-method-color-text-get, $kui-method-color-text-get));
   }

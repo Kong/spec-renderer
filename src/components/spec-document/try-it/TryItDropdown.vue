@@ -234,7 +234,7 @@ watch([hideTryIt, showInsomnia], () => {
     var(--kui-color-text-neutral, $kui-color-text-neutral),
   );
 
-  &.get {
+  &.get, &.query {
     @include method-appearance(
       var(--kui-method-color-text-get, $kui-method-color-text-get),
       var(--kui-method-color-background-get, $kui-method-color-background-get),
