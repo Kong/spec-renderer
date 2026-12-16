@@ -1,3 +1,10 @@
+# [1.120.0](https://github.com/Kong/spec-renderer/compare/v1.119.4...v1.120.0) (2026-12-16)
+
+
+### Features
+
+* add support for QUERY http method ([#1107](https://github.com/Kong/spec-renderer/issues/1107)) ([0a64093](https://github.com/Kong/spec-renderer/commit/0a64093423c66ec5bcf570f9da0f14b0817e26a6))
+
 ## [1.119.4](https://github.com/Kong/spec-renderer/compare/v1.119.3...v1.119.4) (2026-12-14)
 
 
