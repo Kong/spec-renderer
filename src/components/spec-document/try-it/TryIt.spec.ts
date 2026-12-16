@@ -50,6 +50,38 @@ describe('<TryIt />', () => {
     })
   })
 
+  it('sends a QUERY request with its body and content type', async () => {
+    const wrapper = mount(TryIt, {
+      props: {
+        data: {
+          id: '123',
+          method: 'query',
+          path: '/search',
+          responses: [],
+          servers: [{
+            id: 'sample-server-id',
+            url: 'https://global.api.konghq.com/v2',
+          }],
+        },
+        requestBody: { content: '{"text": "hazy"}' },
+        serverUrl: 'https://global.api.konghq.com/v2',
+      },
+    })
+
+    global.fetch = vi.fn()
+    await wrapper.findTestId('tryit-call-button-123').trigger('click')
+
+    expect(fetch).toHaveBeenCalledTimes(1)
+    expect(fetch).toHaveBeenCalledWith('https://global.api.konghq.com/v2/search', {
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      method: 'QUERY',
+      cache: 'no-cache',
+      body: '{"text": "hazy"}',
+    })
+  })
+
   it('should format body for form-urlencoded content-type [TDX-5963]', async () => {
     const wrapper = mount(TryIt, {
       props: {

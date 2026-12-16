@@ -414,6 +414,56 @@ paths: {}
 
       expect(parsedDocument.value).toBeUndefined()
     })
+
+    it('lists the QUERY method as an operation in the sidebar and the document', async () => {
+      const specText = `
+openapi: 3.2.0
+info:
+  title: Query API
+  version: 1.0.0
+servers:
+  - url: https://example.com
+tags:
+  - name: Search
+paths:
+  /search:
+    parameters:
+      - name: limit
+        in: query
+        schema:
+          type: integer
+    servers:
+      - url: https://scoped.example.com
+    query:
+      summary: Search with a request body
+      tags:
+        - Search
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: OK
+`
+      const { parseSpecDocument, parsedDocument } = composables.useSchemaParser()
+      const { tableOfContents } = await parseSpecDocument(specText)
+
+      const operations = (parsedDocument.value as ServiceNode).children.filter(child => child.type === 'http_operation')
+      expect(operations.map(operation => [operation.uri, operation.data.method])).toEqual([
+        ['/paths/search/query', 'query'],
+      ])
+
+      // path-level parameters, servers and tags apply to the operation as for any other method
+      const query = operations[0]!
+      expect(query.data.request?.query?.map(param => param.name)).toEqual(['limit'])
+      expect(query.data.request?.body?.contents?.[0]?.mediaType).toBe('application/json')
+      expect(query.data.servers?.map(server => server.url)).toEqual(['https://scoped.example.com'])
+      expect(query.tags).toEqual(['Search'])
+
+      expect(JSON.stringify(tableOfContents)).toContain('"meta":"query"')
+    })
   })
 
   describe('security scopes', () => {

@@ -11,7 +11,9 @@ export const oas3SourceMap: ISourceNodeMap[] = [
         type: NodeTypes.Path,
         children: [
           {
-            match: 'get|post|put|delete|options|head|patch|trace',
+            // `query` is an OpenAPI 3.2 method. It is listed here for every 3.x version, as a 3.0 or 3.1 spec
+            // cannot have a `query` key unless it already breaks the rules
+            match: 'get|post|put|delete|options|head|patch|trace|query',
             type: NodeTypes.Operation,
           },
         ],

@@ -147,6 +147,41 @@ describe('<RequestSample />', () => {
     expect(code).toMatch('avatar=@avatar.png')
   })
 
+  it('uses the QUERY method in the request sample, with its body', async () => {
+    const wrapper = mount(RequestSample, {
+      props: {
+        data: {
+          id: '123',
+          method: 'query',
+          path: '/search',
+          responses: [],
+          request: {
+            body: {
+              contents: [
+                {
+                  mediaType: 'application/json',
+                  schema: { type: 'object', properties: { text: { type: 'string' } } },
+                },
+              ],
+            },
+          },
+          servers: [{
+            id: 'sample-server-id',
+            url: 'https://global.api.konghq.com/v2',
+          }],
+        },
+        serverUrl: 'https://global.api.konghq.com/v2',
+        requestPath: '/search',
+        requestBody: { content: '{"text": "hazy"}' },
+      },
+    })
+    await flushPromises()
+    const code = wrapper.findTestId('request-sample-123').html()
+
+    expect(code).toMatch('--request QUERY')
+    expect(code).toMatch('--data')
+  })
+
   it('should use correct URL when protocol is not specified [TDX-5963]', async () => {
 
     const wrapper = mount(RequestSample, {
