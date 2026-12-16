@@ -412,7 +412,7 @@ importers:
         specifier: ^26.0.1
         version: 26.0.2(supports-color@8.1.1)
       stylelint:
-        specifier: ^18.1.0
+        specifier: ^18.2.0
         version: 18.2.0
       stylelint-config-html:
         specifier: ^2.0.0
