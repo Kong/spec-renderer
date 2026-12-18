@@ -10,6 +10,7 @@ import { stringify } from 'flatted'
 import { transform as transformAsync } from '@/utils/async-to-oas-transformer'
 import { isSsr } from '@/utils/ssr'
 import { kebabCase } from '@/utils/strings'
+import { applyOas32MediaTypeFields } from '@/utils/oas32-media-types'
 import type { IOauth2SecurityScheme, IOauthFlowObjects as OriginalIOauthFlowObjects, IOauth2ClientCredentialsFlow } from '@stoplight/types'
 
 // Extend IOauthFlowObjects to allow string indexing
@@ -303,6 +304,13 @@ export default (): {
     } catch (err) {
       console.error('@kong/spec-renderer: error in fixSecurityScopes:', err)
 
+    }
+
+    // transformOasToServiceNode drops the OpenAPI 3.2 example fields, so copy them back from the document
+    try {
+      applyOas32MediaTypeFields(localParsed as ServiceNode | undefined, localJson)
+    } catch (err) {
+      console.error('@kong/spec-renderer: error in applyOas32MediaTypeFields:', err)
     }
 
     trace(options.traceParsing, 'transformed')

@@ -5,7 +5,7 @@ import { maskBodyExample } from './sensitive-data-masking'
 import { CODE_INDENT_SPACES } from '@/constants'
 import { safeJSONParse } from './strings'
 import formurlencoded from 'form-urlencoded'
-import type { RequestBody, RequestFormField } from '@/types'
+import type { NodeExample, RequestBody, RequestFormField } from '@/types'
 
 const getAcceptHeader = (data: IHttpOperation): string => {
   const headers = new Set()
@@ -144,31 +144,49 @@ export const getSampleHeaders = ({ data, fieldValues, excludeHeaderList }: { dat
   return headers
 }
 
+const getExample = (contents: IMediaTypeContent[], sampleIdx: number): NodeExample | undefined =>
+  Array.isArray(contents[0]?.examples) ? contents[0].examples[sampleIdx] as NodeExample | undefined : undefined
+
 /**
- * Generates body from data and user inputs
+ * Returns true if the selected example has an OpenAPI 3.2 `serializedValue`, so `getSampleBody`
+ * returns it exactly as written and callers should not reformat or mask it.
  *
- * @param data  operation data
- * @param sampleBody body example extracted from data
+ * @param contents the media type entries; the first one is used, as in `getSampleBody`
+ * @param sampleIdx index of the selected example
+ */
+export const isSerializedExample = (contents: IMediaTypeContent[], sampleIdx: number = 0): boolean =>
+  typeof getExample(contents, sampleIdx)?.serializedValue === 'string'
+
+/**
+ * Generates body from data and user inputs.
+ *
+ * For an explicit example, the first of these that is set is used:
+ * 1. `serializedValue` (OpenAPI 3.2): returned exactly as written, never reformatted or masked.
+ * 2. `dataValue` (OpenAPI 3.2): pretty-printed as JSON and masked.
+ * 3. `value`: pretty-printed as JSON (after parsing it, if it is a JSON string) and masked.
+ * Otherwise a sample is generated from the schema.
+ *
+ * @param contents the media type entries; the first one is used
  * @param filteringOptions indicates what to exclude
  * @param sampleIdx index of example to be used
- * @returns query string
+ * @param skipMasking return sensitive values unmasked
+ * @returns body string
  */
 export const getSampleBody = (contents: IMediaTypeContent[], filteringOptions: Record<string, boolean> = { excludeReadonly: true, excludeNotRequired: false }, sampleIdx: number = 0, skipMasking: boolean = false): string => {
   if (!contents.length || !contents[0]) {
     return ''
   }
-  if (sampleIdx !== undefined) {
-    if (Array.isArray(contents[0].examples) &&
-      // @ts-ignore value is valid property of example
-      contents[0].examples[sampleIdx]?.value
-    ) {
-      // @ts-ignore value is valid property of example
-      const exampleValue = safeJSONParse(contents[0].examples[sampleIdx].value)
-      const maskedValue = skipMasking
-        ? exampleValue
-        : maskBodyExample(exampleValue, resolveSchemaObjectFields(contents[0].schema) as Record<string, any>)
-      return JSON.stringify(maskedValue as Record<string, any>, null, CODE_INDENT_SPACES)
-    }
+  const example = getExample(contents, sampleIdx)
+  if (typeof example?.serializedValue === 'string') {
+    return example.serializedValue
+  }
+  // `value` keeps its truthy check, so specs without the 3.2 fields render exactly as before
+  if (example && (example.dataValue !== undefined || example.value)) {
+    const exampleValue = example.dataValue !== undefined ? example.dataValue : safeJSONParse(example.value)
+    const maskedValue = skipMasking
+      ? exampleValue
+      : maskBodyExample(exampleValue, resolveSchemaObjectFields(contents[0].schema) as Record<string, any>)
+    return JSON.stringify(maskedValue as Record<string, any>, null, CODE_INDENT_SPACES)
   }
 
   const isArraySchema = resolveSchemaType(contents[0].schema?.type) === 'array'
@@ -296,7 +314,11 @@ export const getFormattedBody = (headers: Record<string, string>, body: RequestB
   }
 
   if (body.content && contentType === 'application/x-www-form-urlencoded') {
-    return { body: formurlencoded(safeJSONParse(body.content as string)), contentType }
+    const fields = safeJSONParse(body.content as string)
+    // a body that does not parse as JSON (e.g. a 3.2 `serializedValue` like `a=1&b=2`) is already form-encoded
+    if (fields !== null && typeof fields === 'object') {
+      return { body: formurlencoded(fields), contentType }
+    }
   }
 
   return { body: body.content as string, contentType }
