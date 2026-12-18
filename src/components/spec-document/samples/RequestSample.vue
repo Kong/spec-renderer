@@ -194,6 +194,8 @@ const activeAuthQuery = computed(() =>
 // Builds the masked body, re-computes only when requestBody or schema changes
 const maskedBodyContent = computed((): RequestBody | null => {
   if (typeof props.requestBody.content !== 'string') return null
+  // a 3.2 `serializedValue` is shown exactly as written: never parsed, reformatted or masked
+  if (props.requestBody.isVerbatim) return null
   if (!bodySchema.value) return null
 
   const parsed = safeJSONParse(props.requestBody.content)

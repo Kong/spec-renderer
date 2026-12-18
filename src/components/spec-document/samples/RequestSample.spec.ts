@@ -4,6 +4,7 @@ import type { IHttpOperation } from '@stoplight/types'
 import RequestSample from './RequestSample.vue'
 import VisibilityToggleButton from '@/components/common/VisibilityToggleButton.vue'
 import composables from '@/composables'
+import SelectDropdown from '@/components/common/SelectDropdown.vue'
 
 
 describe('<RequestSample />', () => {
@@ -342,4 +343,73 @@ describe('<RequestSample />', () => {
     })
   })
 
+  describe('OpenAPI 3.2 example fields', () => {
+    const data = <IHttpOperation>{
+      id: '123',
+      method: 'post',
+      path: '/beers',
+      responses: [],
+      servers: [{ id: 'server-id', url: 'https://api.example.com' }],
+      request: {
+        body: {
+          id: 'bodyId',
+          contents: [{
+            id: 'content-form',
+            mediaType: 'application/x-www-form-urlencoded',
+            schema: {
+              type: 'object',
+              properties: {
+                name: { type: 'string' },
+                token: { type: 'string', 'x-sensitive-data': { mask: 'full' } },
+              },
+            },
+            examples: [
+              { id: 'e1', key: 'structured', value: undefined, dataValue: { name: 'Hazy IPA' } },
+              { id: 'e2', key: 'serialized', value: undefined, serializedValue: 'name=Hazy+IPA&token=secret' },
+            ],
+          }],
+        },
+      },
+    }
+    const props = {
+      data,
+      serverUrl: 'https://api.example.com',
+      requestPath: '/beers',
+      contentType: 'application/x-www-form-urlencoded',
+    }
+
+    it('lists examples that use dataValue or serializedValue and emits the selected index', async () => {
+      const wrapper = mount(RequestSample, { props })
+      await flushPromises()
+
+      const selector = wrapper.findAllComponents(SelectDropdown).find(dropdown => dropdown.classes('request-sample-selector'))!
+      expect(selector.props('items').map((item: { label: string }) => item.label)).toEqual(['structured', 'serialized'])
+
+      selector.vm.$emit('update:modelValue', 'serialized')
+      await flushPromises()
+      expect(wrapper.emitted('request-body-sample-idx-changed')).toEqual([[1]])
+    })
+
+    it('sends a verbatim form body as written, without masking or re-encoding it', async () => {
+      const wrapper = mount(RequestSample, {
+        props: { ...props, requestBody: { content: 'name=Hazy+IPA&token=secret', isVerbatim: true } },
+      })
+      await flushPromises()
+
+      expect(wrapper.findTestId('request-sample-123').html()).toMatch('--data \'name=Hazy+IPA&amp;token=secret\'')
+    })
+
+    it('does not reformat or mask a verbatim JSON body', async () => {
+      const jsonData = <IHttpOperation>{
+        ...data,
+        request: { body: { id: 'bodyId', contents: [{ ...data.request!.body!.contents![0]!, mediaType: 'application/json' }] } },
+      }
+      const wrapper = mount(RequestSample, {
+        props: { ...props, data: jsonData, contentType: 'application/json', requestBody: { content: '{"name":"Hazy IPA","token":"secret"}', isVerbatim: true } },
+      })
+      await flushPromises()
+
+      expect(wrapper.findTestId('request-sample-123').html()).toMatch('--data \'{"name":"Hazy IPA","token":"secret"}\'')
+    })
+  })
 })

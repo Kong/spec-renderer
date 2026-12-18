@@ -7,6 +7,7 @@ import HttpOperation from './HttpOperation.vue'
 import SelectDropdown from '@/components/common/SelectDropdown.vue'
 import type { IHttpOperation, IServer } from '@stoplight/types'
 import composables from '@/composables'
+import type { ServiceNode } from '@/types'
 
 
 describe('<HttpOperation />', () => {
@@ -404,6 +405,61 @@ describe('<HttpOperation />', () => {
         props: { data: operationData, permalinkUrl: '/base/operations/op1' },
       })
       expect(wrapper.findTestId('operation-permalink-button').attributes('title')).toBe('Copy link')
+    })
+  })
+
+  describe('OpenAPI 3.2 example fields', () => {
+    const specText = `
+openapi: 3.2.0
+info:
+  title: Beers
+  version: 1.0.0
+servers:
+  - url: https://api.example.com
+paths:
+  /beers:
+    post:
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                abv:
+                  type: number
+            examples:
+              beer:
+                dataValue:
+                  name: Hazy IPA
+                  abv: 6.5
+                serializedValue: name=Hazy+IPA&abv=6.5
+      responses:
+        '200':
+          description: OK
+`
+
+    beforeEach(() => {
+      //@ts-ignore we only need to spyOn one specific method
+      vi.spyOn(composables, 'useShiki').mockImplementation(() => ({
+        highlighter: { value: { codeToHtml: (s: string) => s } },
+      }))
+    })
+
+    afterEach(() => {
+      vi.restoreAllMocks()
+    })
+
+    it('sends a serializedValue request body exactly as written', async () => {
+      const { parseSpecDocument } = composables.useSchemaParser()
+      const { parsedDocument } = await parseSpecDocument(specText)
+      const operation = (parsedDocument as ServiceNode).children.find(child => child.type === 'http_operation')!.data as IHttpOperation
+
+      const wrapper = mount(HttpOperation, { props: { data: operation } })
+      await flushPromises()
+
+      expect(wrapper.findTestId(`request-sample-${operation.id}`).html()).toMatch('--data \'name=Hazy+IPA&amp;abv=6.5\'')
     })
   })
 })

@@ -17,4 +17,9 @@ export interface RequestBody {
   acceptedExt?: string
   content?: string | FileList | File[]
   formFields?: RequestFormField[]
+  /**
+   * The content is an example's OpenAPI 3.2 `serializedValue`: show and send it exactly as
+   * written, without reformatting or sensitive-data masking.
+   */
+  isVerbatim?: boolean
 }
