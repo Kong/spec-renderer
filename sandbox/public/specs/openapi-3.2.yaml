@@ -242,6 +242,14 @@ paths:
                   uuid:
                     type: string
                     format: uuid
+              examples:
+                data:
+                  summary: As data
+                  dataValue:
+                    uuid: 9b2f6b1e-4c3a-4f5e-8a7d-2e1c0b9f6a34
+                compact:
+                  summary: As sent, on one line
+                  serializedValue: '{"uuid":"9b2f6b1e-4c3a-4f5e-8a7d-2e1c0b9f6a34"}'
   /stream/{n}:
     get:
       operationId: streamJson

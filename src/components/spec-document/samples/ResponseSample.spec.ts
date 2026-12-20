@@ -1,7 +1,9 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
 import ResponseSample from './ResponseSample.vue'
+import SelectDropdown from '@/components/common/SelectDropdown.vue'
 import type { IMediaTypeContent } from '@stoplight/types'
+import type { NodeExample } from '@/types'
 import { CODE_INDENT_SPACES } from '@/constants'
 
 describe('<ResponseSample />', () => {
@@ -93,5 +95,34 @@ describe('<ResponseSample />', () => {
     expect(wrapper.findTestId('response-sample-selector').exists()).toBe(false)
     // @ts-expect-error activeResponseSample exists as a computed property
     expect(wrapper.vm.activeResponseSample).toBe('This is a fallback description')
+  })
+
+  it('lists examples that use dataValue or serializedValue and shows the selected one', async () => {
+    const serializedValue = '{"name":"Hazy IPA"}\n{"name":"Pale Ale"}\n'
+    const examples: NodeExample[] = [
+      { id: 'example1', key: 'structured', value: undefined, dataValue: { name: 'Hazy IPA' } },
+      { id: 'example2', key: 'serialized', value: undefined, serializedValue },
+    ]
+    const contentList: IMediaTypeContent[] = [{ id: 'sample-content-1', mediaType: 'application/jsonl', examples }]
+
+    const wrapper = mount(ResponseSample, {
+      props: {
+        contentList,
+        responseCode: '200',
+        contentType: 'application/jsonl',
+      },
+    })
+
+    const selector = wrapper.findComponent(SelectDropdown)
+    expect(selector.props('items').map((item: { label: string }) => item.label)).toEqual(['structured', 'serialized'])
+    // @ts-expect-error activeResponseSample exists as a computed property
+    expect(wrapper.vm.activeResponseSample).toBe(JSON.stringify({ name: 'Hazy IPA' }, null, CODE_INDENT_SPACES))
+
+    selector.vm.$emit('update:modelValue', '1')
+    await wrapper.vm.$nextTick()
+
+    // serializedValue is shown exactly as written
+    // @ts-expect-error activeResponseSample exists as a computed property
+    expect(wrapper.vm.activeResponseSample).toBe(serializedValue)
   })
 })

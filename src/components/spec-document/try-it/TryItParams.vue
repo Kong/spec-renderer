@@ -90,7 +90,7 @@
         v-else-if="!requestBody.isBinary && !requestBody.isMultipart && fieldValues.body"
         class="body-param-code-block"
         :code="fieldValues.body"
-        lang="json"
+        :lang="requestBody.isVerbatim ? 'text' : 'json'"
         @request-body-changed="requestBodyChanged"
       />
       <TryItFormData
@@ -277,7 +277,8 @@ const bodySchema = computed((): Record<string, any> | undefined => {
 
 const hasMaskedData = computed((): boolean => {
   // masking isn't implemented for the per-field multipart editor, so never show the masked-body hint for it
-  if (props.paramType !== 'body' || props.requestBody.isMultipart) return false
+  // a 3.2 `serializedValue` body is shown exactly as written, so it is never masked either
+  if (props.paramType !== 'body' || props.requestBody.isMultipart || props.requestBody.isVerbatim) return false
   return hasMasking(bodySchema.value, [])
 })
 
@@ -331,7 +332,8 @@ watch(params, (newParams) => {
 const requestBodyChanged = (newBody: string) => {
   if (newBody) {
     fieldValues.value.body = newBody
-    emit('request-body-changed', { isBinary: false, content: newBody })
+    // keep a 3.2 `serializedValue` body verbatim while it is edited, so it is not reformatted as JSON
+    emit('request-body-changed', { isBinary: false, content: newBody, isVerbatim: props.requestBody.isVerbatim })
   }
 }
 

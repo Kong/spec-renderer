@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest'
-import { extractSample, getRequestHeaders, getFormattedBody, getSampleQuery, getSampleBody, getSampleFormFields } from './request-data'
+import { extractSample, getRequestHeaders, getFormattedBody, getSampleQuery, getSampleBody, getSampleFormFields, isSerializedExample } from './request-data'
 import type { IHttpOperation, IMediaTypeContent } from '@stoplight/types'
 import type { JSONSchema7 } from 'json-schema'
-import type { XSensitiveData } from '@/types'
+import type { NodeExample, XSensitiveData } from '@/types'
 import { MASK_PLACEHOLDER } from './sensitive-data-masking'
 
 describe('request-header', () => {
@@ -33,6 +33,10 @@ describe('getFormattedBody', () => {
   it('should return form-url-encoded', () => {
     expect(getFormattedBody({ 'content-type': 'application/x-www-form-urlencoded' }, { content: '{"a": "b", "c": "d"}' })).toEqual({ body: 'a=b&c=d', contentType: 'application/x-www-form-urlencoded' } )
 
+  })
+
+  it('should return an already form-encoded body as is', () => {
+    expect(getFormattedBody({ 'content-type': 'application/x-www-form-urlencoded' }, { content: 'name=Hazy+IPA&abv=6.5' })).toEqual({ body: 'name=Hazy+IPA&abv=6.5', contentType: 'application/x-www-form-urlencoded' })
   })
 
   it('should return null body for multipart (built as FormData/postData by the caller instead)', () => {
@@ -458,5 +462,61 @@ describe('getSampleBody x-sensitive-data masking', () => {
     const result = JSON.parse(getSampleBody(contents, {}, 0, true))
     expect(result.token).toBe('secret-token')
     expect(result.user).toBe('Alice')
+  })
+})
+
+describe('getSampleBody with OpenAPI 3.2 example fields', () => {
+  const schema: JSONSchema7 = {
+    type: 'object',
+    properties: {
+      token: { type: 'string', 'x-sensitive-data': { mask: 'full' } as XSensitiveData } as JSONSchema7,
+      name: { type: 'string', example: 'generated' } as JSONSchema7,
+    },
+  }
+  const contentsWith = (examples: Array<Partial<NodeExample>>): IMediaTypeContent[] => [{
+    id: 'c1',
+    mediaType: 'application/json',
+    schema,
+    examples: examples.map((example, index) => ({ id: `e${index}`, key: `e${index}`, value: undefined, ...example })),
+  }]
+
+  it('returns serializedValue exactly as written, without masking', () => {
+    const serializedValue = '{"token":"secret","name":"Alice"}'
+    const contents = contentsWith([{ dataValue: { token: 'secret', name: 'Alice' }, serializedValue }])
+
+    expect(getSampleBody(contents, {}, 0)).toBe(serializedValue)
+    expect(isSerializedExample(contents, 0)).toBe(true)
+  })
+
+  it('pretty-prints and masks dataValue when there is no serializedValue', () => {
+    const contents = contentsWith([{ dataValue: { token: 'secret', name: 'Alice' } }])
+
+    expect(getSampleBody(contents, {}, 0)).toBe(JSON.stringify({ token: MASK_PLACEHOLDER, name: 'Alice' }, null, 2))
+    expect(getSampleBody(contents, {}, 0, true)).toBe(JSON.stringify({ token: 'secret', name: 'Alice' }, null, 2))
+    expect(isSerializedExample(contents, 0)).toBe(false)
+  })
+
+  it('shows falsy dataValue values rather than generating a sample', () => {
+    expect(getSampleBody(contentsWith([{ dataValue: false }]), {}, 0)).toBe('false')
+    expect(getSampleBody(contentsWith([{ dataValue: null }]), {}, 0)).toBe('null')
+  })
+
+  it('does not parse a string dataValue as JSON', () => {
+    expect(getSampleBody(contentsWith([{ dataValue: '123' }]), {}, 0)).toBe('"123"')
+  })
+
+  it('uses the selected example', () => {
+    const contents = contentsWith([{ dataValue: { name: 'first' } }, { serializedValue: 'second' }])
+
+    expect(JSON.parse(getSampleBody(contents, {}, 0))).toEqual({ name: 'first' })
+    expect(getSampleBody(contents, {}, 1)).toBe('second')
+    expect(isSerializedExample(contents, 1)).toBe(true)
+  })
+
+  it('generates a sample when the example has none of serializedValue, dataValue or value', () => {
+    const contents = contentsWith([{ externalValue: 'https://example.com/beer.json' } as Partial<NodeExample>])
+
+    expect(JSON.parse(getSampleBody(contents, {}, 0))).toEqual({ token: MASK_PLACEHOLDER, name: 'generated' })
+    expect(isSerializedExample(contents, 0)).toBe(false)
   })
 })

@@ -356,6 +356,36 @@ describe('<TryItParams />', () => {
       expect(updatedCodeBlock.props('code')).toBe(fullBody)
     })
 
+    it('shows a verbatim (serializedValue) body as plain text, unmasked, and keeps it verbatim when edited', async () => {
+      const serializedValue = '{"token":"secret"}'
+      const sensitiveData = {
+        ...bodyData,
+        request: { body: { id: 'body-1', contents: [{
+          id: 'content-1',
+          mediaType: 'application/json',
+          schema: { type: 'object', properties: { token: { type: 'string', 'x-sensitive-data': { mask: 'full' } } } },
+        }] } },
+      }
+
+      const wrapper = mount(TryItParams, {
+        props: {
+          paramType: <RequestParamTypes>'body',
+          data: sensitiveData as any,
+          requestBody: { isBinary: false, content: serializedValue, isVerbatim: true },
+          modelValue: true,
+        },
+      })
+
+      // the editable block is shown straight away (no masked view), as plain text so it is not reformatted as JSON
+      const codeBlock = wrapper.findComponent(EditableCodeBlock)
+      expect(codeBlock.props('code')).toBe(serializedValue)
+      expect(codeBlock.props('lang')).toBe('text')
+      expect(wrapper.find('.masked-body-hint').exists()).toBe(false)
+
+      await codeBlock.vm.$emit('request-body-changed', '{"token":"edited"}')
+      expect(wrapper.emitted('request-body-changed')?.at(-1)).toEqual([{ isBinary: false, content: '{"token":"edited"}', isVerbatim: true }])
+    })
+
     describe('multipart/form-data body', () => {
       const multipartData = {
         id: 'op-multipart',

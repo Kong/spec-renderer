@@ -205,7 +205,7 @@ import PageHeader from '../common/PageHeader.vue'
 import SelectDropdown from '@/components/common/SelectDropdown.vue'
 import { LinkIcon, CheckIcon } from '@kong/icons'
 import { useClipboard } from '@vueuse/core'
-import { getSamplePath, getSampleQuery, getSampleBody, getSampleFormFields, getSampleHeaders } from '@/utils'
+import { getSamplePath, getSampleQuery, getSampleBody, getSampleFormFields, getSampleHeaders, isSerializedExample } from '@/utils'
 import composables from '@/composables'
 import type { SecuritySchemeGroup, RequestBody } from '@/types'
 import { KUI_ICON_SIZE_30 } from '@kong/design-tokens'
@@ -348,7 +348,7 @@ const setRequestBodyByIdx = (newSampleIdx: number) => {
       newSampleIdx,
       true,
     )
-    : '' }
+    : '', isVerbatim: isSerializedExample(activeRequestBodyContentList.value, newSampleIdx) }
 }
 
 function updateSelectedServerURL(url: string) {
@@ -393,7 +393,7 @@ function updateRequestBodyContentType(newContentType: string) {
         0,
         true,
       )
-      : '' }
+      : '', isVerbatim: isSerializedExample(activeRequestBodyContentList.value, 0) }
   }
 }
 
