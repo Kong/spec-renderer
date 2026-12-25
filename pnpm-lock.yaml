@@ -373,8 +373,8 @@ importers:
         specifier: ^12.0.0
         version: 12.0.0
       commitizen:
-        specifier: ^5.0.2
-        version: 5.1.0(@types/node@24.19.4)(typescript@5.9.3)
+        specifier: ^6.1.0
+        version: 6.1.0(@types/node@24.19.4)
       cross-env:
         specifier: ^10.1.0
         version: 10.1.0
@@ -2617,8 +2617,8 @@ packages:
     engines: {node: '>= 18'}
     hasBin: true
 
-  commitizen@5.1.0:
-    resolution: {integrity: sha512-skdr54PGnh/S+SjtqXJiWGs4XnDPDEIw4kwDjPpsGK8JYeugCtnD3hpBzOGrQZHfxOzbGYmHQQgWWscBfcpdPw==}
+  commitizen@6.1.0:
+    resolution: {integrity: sha512-QFw5hoAemzspQ/yI5hu+oSvMaMYU/CcVN2dMMxX/RRPDNJmnSnnsvuzmtHtDP8mLHGQwNoYYrNjGd3fvWor0og==}
     engines: {node: ^22.23.5 || ^24.22.3 || >=26.13.1}
     hasBin: true
 
@@ -8616,11 +8616,10 @@ snapshots:
       - '@types/node'
       - typescript
 
-  commitizen@5.1.0(@types/node@24.19.4)(typescript@5.9.3):
+  commitizen@6.1.0(@types/node@24.19.4):
     dependencies:
       '@commitizen/config': 1.0.1
       cachedir: 2.4.0
-      cz-conventional-changelog: 3.3.0(@types/node@24.19.4)(typescript@5.9.3)
       dedent: 1.7.2
       detect-indent: 7.0.2
       inquirer: 8.2.7(@types/node@24.19.4)
@@ -8628,7 +8627,6 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
       - babel-plugin-macros
-      - typescript
 
   confbox@0.1.8: {}
 
