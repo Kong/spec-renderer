@@ -325,14 +325,14 @@ importers:
         specifier: 2.1.0
         version: 2.1.0(stylelint@18.2.0)
       '@semantic-release/changelog':
-        specifier: ^7.0.0
-        version: 7.0.0(semantic-release@26.0.2(supports-color@8.1.1))
+        specifier: ^8.0.0
+        version: 8.0.0(@semantic-release/core@1.0.0(semantic-release@26.0.2(supports-color@8.1.1))(supports-color@8.1.1))
       '@semantic-release/exec':
-        specifier: ^7.1.0
-        version: 7.1.0(semantic-release@26.0.2(supports-color@8.1.1))(supports-color@8.1.1)
+        specifier: ^8.0.0
+        version: 8.0.1(@semantic-release/core@1.0.0(semantic-release@26.0.2(supports-color@8.1.1))(supports-color@8.1.1))(supports-color@8.1.1)
       '@semantic-release/git':
-        specifier: ^11.0.1
-        version: 11.0.1(semantic-release@26.0.2(supports-color@8.1.1))(supports-color@8.1.1)
+        specifier: ^12.0.0
+        version: 12.0.0(@semantic-release/core@1.0.0(semantic-release@26.0.2(supports-color@8.1.1))(supports-color@8.1.1))(supports-color@8.1.1)
       '@stylistic/stylelint-plugin':
         specifier: ^6.0.1
         version: 6.0.2(stylelint@18.2.0)
@@ -1593,11 +1593,11 @@ packages:
   '@sec-ant/readable-stream@0.4.1':
     resolution: {integrity: sha512-831qok9r2t8AlxLko40y2ebgSDhenenCatLVeW/uBtnHPyhHOvG0C7TvfgecV+wHzIm5KUICgzmVpWS+IMEAeg==}
 
-  '@semantic-release/changelog@7.0.0':
-    resolution: {integrity: sha512-TNPyag5db24o7jWjre7UwKB4EcL8oJxbRhnDQ7hmZRAYqzreAc6PgdxQuU3pppp5xQinYtiumL0iG8SSKvnlzg==}
-    engines: {node: ^22.22.2 || >=24.15}
+  '@semantic-release/changelog@8.0.0':
+    resolution: {integrity: sha512-LeCQwPXn6TNrMDovM5uRH9WIvXOimft0K7Wbp4c/5JZ27Rw4AeH19CmvBlk7LlE4pvtTwkpePKB6uvynDI8Kig==}
+    engines: {node: '>=26.13'}
     peerDependencies:
-      semantic-release: '>=20.1.0'
+      '@semantic-release/core': '>=1.0.0'
 
   '@semantic-release/commit-analyzer@14.0.0-beta.5':
     resolution: {integrity: sha512-fnmPi9LP8e1Ai0OhaF4ZdfNLlq2xJfxxKKvap/7GjRaPBGNmeTEC+1S3Q722DN+vO4yjSWUyaxmNJzRiiS21gw==}
@@ -1613,17 +1613,17 @@ packages:
     resolution: {integrity: sha512-mgdxrHTLOjOddRVYIYDo0fR3/v61GNN1YGkfbrjuIKg/uMgCd+Qzo3UAXJ+woLQQpos4pl5Esuw5A7AoNlzjUQ==}
     engines: {node: '>=18'}
 
-  '@semantic-release/exec@7.1.0':
-    resolution: {integrity: sha512-4ycZ2atgEUutspPZ2hxO6z8JoQt4+y/kkHvfZ1cZxgl9WKJId1xPj+UadwInj+gMn2Gsv+fLnbrZ4s+6tK2TFQ==}
-    engines: {node: '>=20.8.1'}
+  '@semantic-release/exec@8.0.1':
+    resolution: {integrity: sha512-XeEM3E3TzA6XQIm0hKu/ihwzt4od2A3yEMsMTsEyqa3tBkSoFB8UckeBGBdXLLEPy6dQSXgfekNylRLYgfxlHw==}
+    engines: {node: '>=26.13'}
     peerDependencies:
-      semantic-release: '>=24.1.0'
+      '@semantic-release/core': '>=1.0.0'
 
-  '@semantic-release/git@11.0.1':
-    resolution: {integrity: sha512-Zr8BUYCTZMc8V6wDKN2dpR7nJgewd9I6THL3ydLTnp3OEdTo1/4RBLNYaeRucYMsjMv+BXoCNfXA0NADj1kwhw==}
-    engines: {node: ^22.22.2 || >=24.15}
+  '@semantic-release/git@12.0.0':
+    resolution: {integrity: sha512-cpjgM8FlTlfpr+3xF90gnA08mIRrpk8rZ9Hn5SOmtDgDZOYq2jAoHRDyVdxYiuP+QfRBWdOzxSyNS+8k+nUFHQ==}
+    engines: {node: '>=26.13'}
     peerDependencies:
-      semantic-release: '>=20.1.0'
+      '@semantic-release/core': '>=1.0.0'
 
   '@semantic-release/github@12.0.2':
     resolution: {integrity: sha512-qyqLS+aSGH1SfXIooBKjs7mvrv0deg8v+jemegfJg1kq6ji+GJV8CO08VJDEsvjp3O8XJmTTIAjjZbMzagzsdw==}
@@ -6236,7 +6236,7 @@ snapshots:
 
   '@babel/code-frame@7.29.7':
     dependencies:
-      '@babel/helper-validator-identifier': 7.29.7
+      '@babel/helper-validator-identifier': 7.29.17
       js-tokens: 4.0.0
       picocolors: 1.1.1
 
@@ -7243,12 +7243,12 @@ snapshots:
 
   '@sec-ant/readable-stream@0.4.1': {}
 
-  '@semantic-release/changelog@7.0.0(semantic-release@26.0.2(supports-color@8.1.1))':
+  '@semantic-release/changelog@8.0.0(@semantic-release/core@1.0.0(semantic-release@26.0.2(supports-color@8.1.1))(supports-color@8.1.1))':
     dependencies:
+      '@semantic-release/core': 1.0.0(semantic-release@26.0.2(supports-color@8.1.1))(supports-color@8.1.1)
       '@semantic-release/error': 4.0.0
       aggregate-error: 5.0.0
       lodash-es: 4.18.1
-      semantic-release: 26.0.2(supports-color@8.1.1)
 
   '@semantic-release/commit-analyzer@14.0.0-beta.5(semantic-release@26.0.2(supports-color@8.1.1))(supports-color@8.1.1)':
     dependencies:
@@ -7293,20 +7293,21 @@ snapshots:
 
   '@semantic-release/error@4.0.0': {}
 
-  '@semantic-release/exec@7.1.0(semantic-release@26.0.2(supports-color@8.1.1))(supports-color@8.1.1)':
+  '@semantic-release/exec@8.0.1(@semantic-release/core@1.0.0(semantic-release@26.0.2(supports-color@8.1.1))(supports-color@8.1.1))(supports-color@8.1.1)':
     dependencies:
+      '@semantic-release/core': 1.0.0(semantic-release@26.0.2(supports-color@8.1.1))(supports-color@8.1.1)
       '@semantic-release/error': 4.0.0
       aggregate-error: 3.1.0
       debug: 4.4.3(supports-color@8.1.1)
-      execa: 9.6.0
+      execa: 10.0.1
       lodash-es: 4.18.1
       parse-json: 8.3.0
-      semantic-release: 26.0.2(supports-color@8.1.1)
     transitivePeerDependencies:
       - supports-color
 
-  '@semantic-release/git@11.0.1(semantic-release@26.0.2(supports-color@8.1.1))(supports-color@8.1.1)':
+  '@semantic-release/git@12.0.0(@semantic-release/core@1.0.0(semantic-release@26.0.2(supports-color@8.1.1))(supports-color@8.1.1))(supports-color@8.1.1)':
     dependencies:
+      '@semantic-release/core': 1.0.0(semantic-release@26.0.2(supports-color@8.1.1))(supports-color@8.1.1)
       '@semantic-release/error': 4.0.0
       aggregate-error: 5.0.0
       debug: 4.4.3(supports-color@8.1.1)
@@ -7315,7 +7316,6 @@ snapshots:
       lodash-es: 4.18.1
       micromatch: 4.0.8
       p-reduce: 3.0.0
-      semantic-release: 26.0.2(supports-color@8.1.1)
     transitivePeerDependencies:
       - supports-color
 
@@ -8781,13 +8781,14 @@ snapshots:
 
   cz-conventional-changelog@5.0.1(@types/node@24.19.4)(typescript@5.9.3):
     dependencies:
-      commitizen: 4.3.2(@types/node@24.19.4)(typescript@5.9.3)
+      commitizen: 5.1.0(@types/node@24.19.4)(typescript@5.9.3)
       conventional-commit-types: 3.0.0
       word-wrap: 1.2.5
     optionalDependencies:
       '@commitlint/load': 21.3.0(typescript@5.9.3)
     transitivePeerDependencies:
       - '@types/node'
+      - babel-plugin-macros
       - typescript
 
   data-urls@8.0.0:
