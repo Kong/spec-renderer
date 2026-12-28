@@ -159,7 +159,7 @@ export const transformSchema = (schema: SchemaInterface | undefined):Record<stri
 }
 
 /**
- * Transofrm async document into stoplight AST
+ * Transform async document into stoplight AST
  * @param document
  * @param transformOptions
  * @returns

@@ -119,7 +119,7 @@ const props = defineProps({
     default: false,
   },
   /**
-   * Allow scrolling trough operations/schemas
+   * Allow scrolling through operations/schemas
    */
   allowContentScrolling: {
     type: [Boolean, String],
@@ -582,7 +582,7 @@ watch(() => ({ nodesList: nodesList.value,
     lastPath.value = newUri
   }
   lastY.value = newValue.yPosition
-  // we look trough elements and find the one that should be visible
+  // we look through elements and find the one that should be visible
 }, { immediate: true })
 
 const waitForElementPosition = (elementSelector: string, maxRetries: number, callback: (element: HTMLElement) => void) => {
@@ -638,7 +638,7 @@ watch(() => ({
     return
   }
   if (pathname === lastPath.value) {
-    // KHCP-14793 this is to prevent the unexected scrolljump
+    // KHCP-14793 this is to prevent the unexpected scrolljump
     return
   }
 
@@ -658,7 +658,7 @@ watch(() => ({
   // now we want to find position of the active element and if it is not visible force it to be visible
   if (document) {
     if (!wrapperRef.value) {
-      // KHCP-15336 there is a case in portal when wrapperRef is not initialised at this pont
+      // KHCP-15336 there is a case in portal when wrapperRef is not initialised at this point
       await until(wrapperRef).not.toBeNull({ timeout: 10000 })
     }
     const activeElementSelector = `[id="${pathIdx}-nodecontainer"]`

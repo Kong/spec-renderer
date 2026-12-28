@@ -42,7 +42,7 @@ export default defineConfig({
         /**
          * prevent error in ssr
          *
-         * error deferencing Cannot read properties of undefined (reading 'origin')
+         * error dereferencing Cannot read properties of undefined (reading 'origin')
          *
          * due to location is not defined in this code:
          * https://github.com/stoplightio/json-schema-ref-parser/blob/master/lib/environment/browser.js#L5

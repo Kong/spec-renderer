@@ -20,5 +20,5 @@
 * required: `false`
 * default: `false`
 
-Inverts badge colors (background color becomes text color and vise-versa).
+Inverts badge colors (background color becomes text color and vice-versa).
 Styles for both inverted and non-inverted appearances are defined in [mixin](../../../src/styles/mixins/_badges.scss).

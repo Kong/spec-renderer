@@ -71,7 +71,7 @@ const props = defineProps({
   },
   /**
    * this is designed scrolling container for TOC, by default it's '',meaning tocNavRef scrollable.
-   * If toc is part of some external list and that list is scrollable - we need a selector for that scollable container
+   * If toc is part of some external list and that list is scrollable - we need a selector for that scrollable container
    */
   tocScrollingContainer: {
     type: String,

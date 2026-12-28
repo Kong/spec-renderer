@@ -76,7 +76,7 @@ const showToggle = computed((): boolean => {
 })
 
 watch(showToggle, (nV: boolean) => {
-  // when we do not show toggle, we want to make sure all (not ony required) fields are shown
+  // when we do not show toggle, we want to make sure all (not only required) fields are shown
   if (nV === false) {
     toggleValue.value = false
   }
