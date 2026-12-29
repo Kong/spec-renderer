@@ -40,7 +40,7 @@ export interface SpecRendererProps {
   traceParsing?: boolean | 'true' | 'false'
   /** Use withCredential instructions when fetching external (http) references during parsing. */
   withCredentials?: boolean | 'true' | 'false'
-  /** Allow scrolling trough operations/schemas. */
+  /** Allow scrolling through operations/schemas. */
   allowContentScrolling?: boolean | 'true' | 'false'
   /** Scrolling container that holds the `SpecDocument`. Use window by default. */
   documentScrollingContainer?: string

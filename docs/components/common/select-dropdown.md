@@ -142,4 +142,4 @@ Fires when item is selected. Event payload is `item.value` of selected item.
 
 ### `change`
 
-Also fires when item is selected, only the even payload is the entire selected `item` object.
+Also fires when item is selected, only the event payload is the entire selected `item` object.

@@ -192,7 +192,7 @@ export default (): {
       }) as Record<string, any> | undefined
       trace(options.traceParsing, 'fetched and external referenced bundled')
     } else {
-      // if we have string holding spec content, we try to convert it to json obect (from json string or yaml)
+      // if we have string holding spec content, we try to convert it to json object (from json string or yaml)
       json = tryParseYamlOrObject(spec)
       trace(options.traceParsing, 'parsed from string')
     }
@@ -274,14 +274,14 @@ export default (): {
               if ((destSchema?.flows as IOauthFlowObjects)?.[keyFlow]?.scopes) {
                 ((destSchema.flows as IOauthFlowObjects)[keyFlow] as IOauth2ClientCredentialsFlow).scopes = flow.scopes
               }
-              // loop trough all security schemes and upate flows with scopes
+              // loop through all security schemes and update flows with scopes
               for (const destSecurity of (localParsed as ServiceNode)?.data?.security || []) {
                 const dS = destSecurity.find(s => s.key === key) as IOauth2SecurityScheme
                 if ((dS?.flows as IOauthFlowObjects)?.[keyFlow]?.scopes) {
                   ((dS.flows as IOauthFlowObjects)[keyFlow] as IOauth2ClientCredentialsFlow).scopes = flow.scopes
                 }
               }
-              // loop trough all operations and update security there with scopes
+              // loop through all operations and update security there with scopes
               for (const operation of ((localParsed as ServiceNode)?.children || []).filter((op) => op.type === 'http_operation')) {
                 if (operation.data.security) {
                   for (const security of operation.data.security) {
@@ -409,7 +409,7 @@ export default (): {
           : safeStringify(parsedSpec, { indent: 2 })
       }
 
-      const pathBasedName = window.location.pathname.replace(/[^a-zA-Z0-9]/g, '') // remove all non alphanumeric charaters from the path
+      const pathBasedName = window.location.pathname.replace(/[^a-zA-Z0-9]/g, '') // remove all non alphanumeric characters from the path
       const baseFileName = specTitle || pathBasedName || 'spec-file' // ensure a non-empty base name, so provided a default fallback
       const downloadFileName = `${kebabCase(baseFileName)}.${targetFormat}`
 

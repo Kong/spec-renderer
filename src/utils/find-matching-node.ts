@@ -17,7 +17,7 @@ export const findMatchingNode = (spDoc: ServiceNode, forPath: string): ServiceCh
 
    Eg: forPath = '/paths/mesh/list/get'
 
-   child with uri = '/paths/list/get' and tags: `system`, `mesh`. this item should be returned as path whith tag matched the path.
+   child with uri = '/paths/list/get' and tags: `system`, `mesh`. this item should be returned as path with tag matched the path.
  */
   const multiTagNodes = spDoc.children.filter(child => child.tags.length > 1)
   for (const multiTagNode of multiTagNodes) {

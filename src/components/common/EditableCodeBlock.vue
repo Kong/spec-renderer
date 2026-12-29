@@ -154,7 +154,7 @@ const getCursorPosition = () => {
       }
       currentIdx++
     }
-    // this is the trick. when first line is `{` and cursor is on the begining on second line  we need to
+    // this is the trick. when first line is `{` and cursor is on the beginning on second line  we need to
     // increase position
     if (selection.anchorOffset === 0 && currentArray[currentIdx] === '\n') {
       currentPos++
@@ -212,7 +212,7 @@ const handleInput = (e: Event) => {
           // force presented code to the resulting one
           presentedCode.value = cText
 
-          // force cursor postion to the end of the line
+          // force cursor position to the end of the line
           setCursorPosition(cursorPosition.value, true)
         }
       }
@@ -229,8 +229,8 @@ const handleInput = (e: Event) => {
     return
   }
 
-  // on any other input cleating error, attempting to format and emitting change event
-  // so that our requiest sample reactivly changes as we type
+  // on any other input clearing error, attempting to format and emitting change event
+  // so that our request sample reactively changes as we type
   codeError.value = false
   let resText = formatCode(cText, props.lang)
   presentedCode.value = resText

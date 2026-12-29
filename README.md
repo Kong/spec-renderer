@@ -60,7 +60,7 @@ info:
   description: API for managing beers
   version: 1.0.0
 ...`
-</scirpt>
+</script>
 
 ```
 
@@ -359,7 +359,7 @@ This will trigger the Commitizen interactive prompt for building your commit mes
 
 [Lefthook](https://github.com/evilmartians/lefthook) is used to manage Git Hooks within the repo.
 
-- A `commit-msg` hook is automatically setup that enforces commit message stands with `commitlint`, see [`lefthook.ymal`](./lefthook.yaml)
+- A `commit-msg` hook is automatically setup that enforces commit message standards with `commitlint`, see [`lefthook.yaml`](./lefthook.yaml)
 - A `pre-push` hook is used that runs `eslint` before allowing you to push your changes to the repository
 
 Additionally, CI will use `commitlint` to validate the commits associated with a PR in the `Lint and Validate` job.
