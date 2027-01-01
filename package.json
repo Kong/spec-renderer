@@ -78,12 +78,12 @@
     "form-urlencoded": "^6.1.8",
     "httpsnippet": "^3.0.10",
     "lodash-es": "^4.18.1",
-    "markdown-it": "^15.0.3",
+    "markdown-it": "^15.1.0",
     "open": "^11.0.4",
     "picocolors": "^1.1.1",
     "sanitize-html": "^2.18.2",
     "shiki": "^4.6.0",
-    "ws": "^8.23.1"
+    "ws": "^8.23.4"
   },
   "resolutions": {
     "openapi3-ts": "4.6.2"
